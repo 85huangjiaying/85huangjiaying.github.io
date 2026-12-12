@@ -1,0 +1,1172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>黄佳莹 · 个人网站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff5f8; --bg2:#ffeef5; --card:#ffffff; --ink:#4a2436; --ink-soft:#8a5a6e;
+  --pink:#ff6b9d; --pink-deep:#e8437f; --pink-soft:#ffd6e7; --pink-pale:#ffeef5;
+  --line:#f6c9da; --gold:#f5a623;
+  --shadow:0 12px 32px rgba(232,67,127,.14);
+  --radius:22px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#241019; --bg2:#2e1420; --card:#351b29; --ink:#ffe3ee; --ink-soft:#d9a7bc;
+    --pink:#ff7fab; --pink-deep:#ff9ebb; --pink-soft:#5a243c; --pink-pale:#3d1c2c;
+    --line:#5f2c44; --shadow:0 12px 32px rgba(0,0,0,.4);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans SC",system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+img{max-width:100%;display:block}
+a{color:var(--pink-deep)}
+h1,h2,h3{margin:0}
+.hand{font-family:"Ma Shan Zheng","Noto Sans SC",cursive}
+
+/* ---------- animated background ---------- */
+#bgCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.blob{position:fixed;border-radius:50%;filter:blur(70px);opacity:.5;z-index:0;pointer-events:none}
+.blob.b1{width:420px;height:420px;background:#ffc2d9;top:-120px;left:-100px;animation:drift 16s ease-in-out infinite alternate}
+.blob.b2{width:360px;height:360px;background:#ffd9a0;bottom:-100px;right:-80px;animation:drift 20s ease-in-out infinite alternate-reverse}
+.blob.b3{width:260px;height:260px;background:#d9b8ff;top:38%;left:62%;animation:drift 24s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate(0,0) scale(1)}to{transform:translate(50px,36px) scale(1.12)}}
+@media (prefers-reduced-motion: reduce){.blob{animation:none}}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:10px;z-index:50;display:flex;gap:4px;flex-wrap:wrap;justify-content:center;max-width:860px;margin:10px auto 0;padding:8px;background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(12px);border:1.5px solid var(--line);border-radius:999px;box-shadow:var(--shadow);width:calc(100% - 24px)}
+nav a{text-decoration:none;color:var(--ink);font-weight:700;font-size:.86rem;padding:8px 13px;border-radius:999px;min-height:36px;display:inline-flex;align-items:center}
+nav a:hover{background:var(--pink-pale);color:var(--pink-deep)}
+
+main{position:relative;z-index:1;max-width:1060px;margin:0 auto;padding:0 18px 70px}
+section{margin-top:64px;scroll-margin-top:90px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+.sec-head h2{font-family:"Ma Shan Zheng",cursive;font-size:2rem;color:var(--pink-deep);font-weight:400}
+.sec-head p{color:var(--ink-soft);margin:0;font-size:.92rem}
+
+/* ---------- hero ---------- */
+.hero{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;background:linear-gradient(135deg,var(--card),var(--pink-pale));border:1.5px solid var(--line);border-radius:32px;padding:38px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero::after{content:"♡ ✿ ♡";position:absolute;top:14px;right:22px;color:var(--pink);letter-spacing:8px;font-size:1.05rem;opacity:.75}
+.hero .kicker{display:inline-block;background:var(--pink);color:#fff;font-size:.8rem;font-weight:700;padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.hero h1{font-size:2.6rem;line-height:1.15;font-weight:900}
+.hero h1 .name{color:var(--pink-deep);font-family:"Ma Shan Zheng",cursive;font-weight:400;font-size:3rem}
+.hero .sub{color:var(--ink-soft);line-height:1.85;margin:16px 0 22px;font-size:.98rem}
+.hero .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.hero .tags span{background:var(--card);border:1.5px solid var(--line);color:var(--pink-deep);font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--pink-deep);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px;border:none;cursor:pointer;font-size:.95rem;box-shadow:0 8px 20px rgba(232,67,127,.3);transition:transform .18s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:var(--card);color:var(--pink-deep);border:1.5px solid var(--pink);box-shadow:none}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.avatar-wrap{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;will-change:transform}
+.avatar-stage{position:relative;width:min(340px,80vw);aspect-ratio:1;perspective:720px}
+.avatar-glow{position:absolute;inset:-28px;border-radius:50%;background:radial-gradient(circle at 50% 42%,rgba(255,143,184,.38),rgba(255,214,231,.15) 55%,transparent 72%);filter:blur(6px);pointer-events:none;will-change:transform}
+.avatar-tilt{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.avatar-bounce{position:absolute;inset:0}
+.avatar-bounce.poke{animation:pokeBounce .62s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pokeBounce{0%{transform:scale(1)}30%{transform:scale(.93)}55%{transform:scale(1.06)}78%{transform:scale(.985)}100%{transform:scale(1)}}
+.avatar-breathe{position:absolute;inset:0;animation:breathe 3.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1) translateY(0)}50%{transform:scale(1.016) translateY(-3px)}}
+.avatar-frame{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:5px solid var(--card);box-shadow:0 18px 44px rgba(232,67,127,.26),0 0 0 2px var(--line);cursor:pointer;background:var(--pink-pale)}
+.avatar-frame:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
+.avatar-frame img.avatar-img{width:100%;height:100%;object-fit:cover;transform:scale(1.16);pointer-events:none}
+.avatar-face{position:absolute;inset:0;will-change:transform}
+.lid{position:absolute;width:15%;height:11%;border-radius:50%;background:radial-gradient(ellipse at center,#ffe4d6 0%,rgba(255,228,214,.94) 55%,rgba(255,228,214,0) 78%);filter:blur(1.5px);opacity:0;transition:opacity .08s ease;pointer-events:none}
+.lid.l{left:32.9%;top:30.7%}
+.lid.r{left:55.6%;top:30%}
+.avatar-frame.blinking .lid{opacity:1}
+.blush{position:absolute;width:17%;height:9%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,110,160,.78),rgba(255,110,160,0) 70%);filter:blur(3px);opacity:0;transition:opacity .35s ease;pointer-events:none}
+.blush.l{left:30.5%;top:39%}
+.blush.r{left:57%;top:38.5%}
+.avatar-frame.blushing .blush{opacity:1}
+.avatar-bubble{position:absolute;top:-12px;left:50%;transform:translate(-50%,-100%) scale(.8);background:var(--card);border:1.5px solid var(--line);color:var(--pink-deep);font-weight:700;font-size:.86rem;padding:9px 15px;border-radius:16px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s ease,transform .3s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;z-index:5}
+.avatar-bubble::after{content:"";position:absolute;left:50%;bottom:-7px;width:12px;height:12px;background:var(--card);border-right:1.5px solid var(--line);border-bottom:1.5px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.avatar-bubble.show{opacity:1;transform:translate(-50%,-100%) scale(1)}
+.poke-heart{position:absolute;color:var(--pink-deep);pointer-events:none;z-index:6;animation:heartFloat 1.15s ease-out forwards;text-shadow:0 2px 8px rgba(255,255,255,.85)}
+@keyframes heartFloat{0%{opacity:0;transform:translate(0,0) scale(.5) rotate(0deg)}18%{opacity:1}100%{opacity:0;transform:translate(var(--hx,0px),-92px) scale(1.15) rotate(var(--hr,0deg))}}
+.avatar-hint{margin-top:16px;color:var(--ink-soft);font-size:.82rem;text-align:center}
+.avatar-badge{position:absolute;bottom:14px;right:2px;z-index:4;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:9px 14px;font-size:.8rem;font-weight:700;color:var(--pink-deep);box-shadow:var(--shadow);transform:rotate(-4deg);will-change:transform}
+@media (prefers-reduced-motion: reduce){.avatar-breathe,.avatar-bounce.poke{animation:none}.poke-heart{display:none}}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding:26px 20px;text-align:center}.hero .tags,.hero-btns{justify-content:center}.avatar-badge{right:8px}}
+
+/* ---------- about ---------- */
+.about{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);line-height:2;font-size:.98rem}
+.about b{color:var(--pink-deep)}
+.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.about-grid .stat{background:var(--pink-pale);border-radius:16px;padding:16px;text-align:center}
+.about-grid .stat .num{font-size:1.6rem;font-weight:900;color:var(--pink-deep)}
+.about-grid .stat .lbl{font-size:.82rem;color:var(--ink-soft);margin-top:4px}
+@media(max-width:640px){.about-grid{grid-template-columns:1fr 1fr 1fr;gap:8px}.about-grid .stat{padding:10px 6px}.about-grid .stat .num{font-size:1.2rem}}
+.resume-bar{margin-top:18px;display:flex;align-items:center;gap:16px;background:var(--pink-pale);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;flex-wrap:wrap}
+.resume-bar .ric{width:52px;height:52px;flex:0 0 auto;border-radius:14px;background:var(--pink-deep);color:#fff;display:flex;align-items:center;justify-content:center}
+.resume-bar .ric svg{width:27px;height:27px}
+.resume-bar .rtxt{flex:1;min-width:200px;line-height:1.6}
+.resume-bar .rtxt .rt{font-weight:900;font-size:1.02rem;color:var(--ink)}
+.resume-bar .rtxt .rd{font-size:.84rem;color:var(--ink-soft)}
+.resume-bar .rbtns{display:flex;gap:10px;flex-wrap:wrap}
+.resume-bar .rbtns .btn{padding:10px 18px;font-size:.9rem}
+@media(max-width:560px){.resume-bar{padding:16px}.resume-bar .rbtns{width:100%}.resume-bar .rbtns .btn{flex:1;justify-content:center}}
+
+/* ---------- resume viewer (in-page: the sandboxed frame blocks target=_blank, which landed on about:blank) ---------- */
+.resume-view{position:relative;background:var(--card);border-radius:20px;width:min(94vw,780px);max-height:92vh;max-height:92dvh;overflow-y:auto;overflow-x:hidden;padding:14px;box-shadow:var(--shadow);-webkit-overflow-scrolling:touch}
+.resume-view .rv-head{position:sticky;top:-14px;z-index:2;display:flex;align-items:center;gap:10px;background:var(--card);padding:12px 4px 10px;margin:-14px -2px 10px;border-bottom:1.5px solid var(--line)}
+.resume-view .rv-head .rv-title{font-weight:900;color:var(--pink-deep);font-size:1rem;flex:1}
+.resume-view .rv-head .btn{padding:8px 16px;font-size:.85rem;min-height:38px}
+.resume-view .rv-head .close-x{position:static;flex:0 0 auto}
+.resume-view img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+.resume-view .rv-foot{margin-top:12px;text-align:center}
+@media(max-width:560px){.resume-view{padding:10px}.resume-view .rv-head{top:-10px;margin-top:-10px}}
+
+/* ---------- cards ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;position:relative;transition:transform .2s ease}
+.card:hover{transform:translateY(-4px)}
+.card .tag{align-self:flex-start;background:var(--pink-soft);color:var(--pink-deep);font-size:.75rem;font-weight:700;padding:4px 11px;border-radius:999px}
+.card h3{font-size:1.12rem;line-height:1.45}
+.card p{margin:0;color:var(--ink-soft);font-size:.9rem;line-height:1.75;flex:1}
+.card .links{display:flex;gap:10px;flex-wrap:wrap}
+.card .links a{font-weight:700;font-size:.88rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--pink-pale);border:1.5px solid var(--line);min-height:36px}
+.card .links a:hover{background:var(--pink-soft)}
+
+/* ---------- timeline ---------- */
+.timeline{display:flex;flex-direction:column;gap:0}
+.tl-item{display:grid;grid-template-columns:26px 1fr;gap:16px;position:relative;padding-bottom:26px}
+.tl-item::before{content:"";position:absolute;left:12px;top:26px;bottom:0;width:2px;background:var(--line)}
+.tl-item:last-child::before{display:none}
+.tl-dot{width:26px;height:26px;border-radius:50%;background:var(--pink);border:4px solid var(--pink-pale);z-index:1;margin-top:2px}
+.tl-body{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);position:relative}
+.tl-body h3{font-size:1.05rem}
+.tl-body .org{color:var(--pink-deep);font-weight:700;font-size:.85rem;margin:4px 0 8px}
+.tl-body p{margin:0;color:var(--ink-soft);font-size:.9rem;line-height:1.75}
+
+/* ---------- book ---------- */
+.book-zone{display:flex;flex-direction:column;align-items:center;gap:18px}
+.book-scene{perspective:1600px;padding:16px 0}
+.book{position:relative;width:300px;height:400px;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.3,1)}
+@media(max-width:480px){.book{width:240px;height:320px}}
+.book.open{transform:translateX(50%) rotateY(0deg)}
+.leaf{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.7,.3,1);cursor:pointer}
+.leaf .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:6px 16px 16px 6px;overflow:hidden;border:1.5px solid var(--line);background:#fffafc;box-shadow:var(--shadow)}
+.leaf .face.back{transform:rotateY(180deg);border-radius:16px 6px 6px 16px}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face img{width:100%;height:100%;object-fit:contain}
+.face .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(74,20,44,.75));color:#fff;padding:26px 14px 12px;font-size:.85rem;font-weight:700}
+.cover-face{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;height:100%;background:linear-gradient(150deg,#ff8fb8,#e8437f);color:#fff;text-align:center;padding:24px}
+.cover-face .big{font-family:"Ma Shan Zheng",cursive;font-size:2.1rem;line-height:1.3}
+.cover-face .small{font-size:.85rem;opacity:.9;line-height:1.7}
+/* ---------- type-only cover (v3: text is the picture) ---------- */
+.type-cover{position:relative;width:100%;height:100%;display:flex;flex-direction:column;color:#fff;background:linear-gradient(165deg,#ff8fb8 0%,#f2438b 55%,#d81b60 100%);overflow:hidden;text-align:left;padding:20px 22px}
+.tc-top{display:flex;justify-content:space-between;align-items:center;font-size:.6rem;font-weight:700;letter-spacing:.22em}
+.tc-rule{height:2px;background:#fff;opacity:.85;margin-top:10px}
+.tc-main{margin-top:auto}
+.tc-kicker{font-size:.62rem;font-weight:700;letter-spacing:.3em;opacity:.92;margin-bottom:10px}
+.tc-title{font-family:"Ma Shan Zheng","Noto Sans SC",cursive;font-weight:400;font-size:3.3rem;line-height:1.14;letter-spacing:.06em}
+.tc-sub{margin-top:12px;font-size:.74rem;font-weight:500;letter-spacing:.16em;opacity:.92}
+.tc-foot{margin-top:20px;display:flex}
+.tc-cta{background:#fff;color:#d81b60;font-weight:900;font-size:.82rem;padding:9px 16px;border-radius:999px;box-shadow:0 8px 18px rgba(146,10,64,.35);letter-spacing:.04em}
+@media(max-width:480px){
+  .type-cover{padding:16px 18px}
+  .tc-title{font-size:2.6rem}
+  .tc-cta{font-size:.76rem;padding:8px 14px}
+}
+.book-controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center}
+.book-controls .pageinfo{color:var(--ink-soft);font-size:.88rem;font-weight:700;min-width:86px;text-align:center}
+
+/* ---------- ring gallery ---------- */
+.ring-zone{display:flex;flex-direction:column;align-items:center;gap:8px}
+.ring-scene{width:100%;height:380px;perspective:1200px;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-y;cursor:grab}
+.ring-scene:active{cursor:grabbing}
+.ring{position:relative;width:190px;height:250px;transform-style:preserve-3d}
+@media(max-width:560px){.ring{width:150px;height:200px}.ring-scene{height:320px}}
+.ring-item{position:absolute;inset:0;border-radius:16px;overflow:hidden;border:3px solid var(--card);box-shadow:var(--shadow);cursor:pointer;background:var(--card)}
+.ring-item img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ring-item video{width:100%;height:100%;object-fit:cover;pointer-events:none;display:block}
+.ring-item .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(74,20,44,.25);color:#fff;font-size:2rem}
+.ring-item .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(74,20,44,.72));color:#fff;font-size:.76rem;font-weight:700;padding:20px 10px 8px}
+.ring-hint{color:var(--ink-soft);font-size:.85rem;text-align:center}
+.ring-empty{display:none;flex-direction:column;align-items:center;gap:10px;text-align:center;background:var(--card);border:2px dashed var(--line);border-radius:var(--radius);padding:38px 26px;max-width:520px;box-shadow:var(--shadow)}
+.ring-empty .play-ic{width:64px;height:64px;border-radius:50%;background:var(--pink-pale);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--pink-deep);font-size:1.4rem;padding-left:4px}
+.ring-empty .t{font-weight:900;font-size:1.05rem}
+.ring-empty .d{color:var(--ink-soft);font-size:.88rem;line-height:1.8;margin:0;max-width:420px}
+
+/* ---------- contact ---------- */
+.contact-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.contact-card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:24px;text-align:center;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:10px;cursor:pointer;border-width:1.5px;width:100%;font:inherit}
+.contact-card:hover{border-color:var(--pink)}
+.contact-card .ic{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff}
+.contact-card .ic svg{width:30px;height:30px}
+.contact-card .t{font-weight:900;font-size:1.02rem}
+.contact-card .d{color:var(--ink-soft);font-size:.84rem;word-break:break-all}
+.mail-fallback{margin:14px 2px 0;color:var(--ink-soft);font-size:.88rem;line-height:1.8;text-align:center}
+.mail-fallback a{font-weight:700}
+
+/* ---------- articles ---------- */
+.article{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);margin-bottom:16px;position:relative}
+.article h3{font-size:1.18rem;line-height:1.5;cursor:pointer}
+.article h3:hover{color:var(--pink-deep)}
+.article .date{color:var(--pink);font-size:.8rem;font-weight:700;margin:6px 0 10px}
+.article .excerpt{color:var(--ink-soft);line-height:1.8;font-size:.93rem;margin:0}
+.article .body{display:none;margin-top:14px;line-height:1.95;font-size:.95rem;color:var(--ink);white-space:pre-line;border-top:1.5px dashed var(--line);padding-top:14px}
+.article .body img.art-img{width:100%;height:auto;border-radius:16px;border:1.5px solid var(--line);box-shadow:var(--shadow)}
+.article .body img.art-img.hero{max-height:540px;object-fit:cover}
+/* ---------- article infographics (redrawn in-page from the author's original figures) ---------- */
+.article .body .ig{white-space:normal;margin:24px 0;background:var(--pink-pale);border:1.5px solid var(--line);border-radius:18px;padding:22px 20px;line-height:1.6}
+.article .body .ig p{margin:0}
+.ig-title{font-weight:900;font-size:1.08rem;text-align:center;color:var(--ink);margin-bottom:16px;line-height:1.5}
+.ig-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch}
+.ig-team{border-radius:14px;padding:20px 16px;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;gap:6px}
+.ig-team svg{width:40px;height:40px;margin-bottom:4px}
+.ig-team.ta{background:linear-gradient(150deg,#7aa7e8,#5b8dd9)}
+.ig-team.tb{background:linear-gradient(150deg,var(--pink),var(--pink-deep))}
+.ig-tname{font-size:1.15rem;font-weight:900}
+.ig-tview{font-weight:700;font-size:.95rem}
+.ig-team p.ig-tdo{font-size:.83rem;line-height:1.65;opacity:.94;flex:1}
+.ig-tnum{margin-top:8px;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.55);font-weight:900;font-size:.92rem;padding:6px 14px;border-radius:999px}
+.ig-badge{align-self:center;justify-self:center;width:58px;height:58px;flex:0 0 auto;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.05rem;border:4px solid var(--pink-pale);margin:0 -14px;z-index:1;position:relative}
+@media(max-width:560px){.ig-vs{grid-template-columns:1fr}.ig-badge{margin:-14px 0}}
+.ig-ask-row{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:12px}
+.ig-pill{display:inline-block;font-weight:900;font-size:.85rem;padding:4px 13px;border-radius:999px;margin-bottom:8px}
+.ig-pill.p1{background:#dbe7fa;color:#33649f}
+.ig-pill.p2{background:#ffd6e7;color:#b01e57}
+.ig-pill.p3{background:linear-gradient(120deg,var(--pink),var(--pink-deep));color:#fff}
+.ig p.ig-q{color:var(--ink-soft);font-size:.88rem;line-height:1.75}
+.ig p.ig-r{font-weight:700;font-size:.93rem;line-height:1.7;margin-top:6px}
+.ig-arrow{color:var(--pink-deep);font-weight:900;margin-right:6px}
+.ig-pyr{display:flex;flex-direction:column;align-items:center;gap:6px}
+.ig-layer{border-radius:12px;text-align:center;padding:10px 14px;display:flex;flex-direction:column;gap:2px;line-height:1.5}
+.ig-layer b{font-size:1rem}
+.ig-layer span{font-size:.78rem;opacity:.88}
+.ig-layer.l1{width:100%;background:#ffe0ec;color:#7c2149}
+.ig-layer.l2{width:86%;background:#ffc2da;color:#7c2149}
+.ig-layer.l3{width:72%;background:#ff9ec4;color:#6d1039}
+.ig-layer.l4{width:58%;background:#f75d97;color:#fff}
+.ig-layer.l5{width:44%;background:linear-gradient(120deg,#f7b733,#f5a623);color:#5c3800}
+@media(max-width:480px){.ig-layer.l5{width:58%}.ig-layer.l4{width:70%}.ig-layer.l3{width:82%}.ig-layer.l2{width:92%}.article .body .ig{padding:18px 14px}}
+.ig-step{display:flex;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;margin-top:12px}
+.ig-snum{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:linear-gradient(120deg,var(--pink),var(--pink-deep));color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.ig-step .ig-stxt{font-weight:700;font-size:.93rem;line-height:1.65}
+.ig-sarrow{text-align:center;color:var(--pink-deep);font-weight:900;line-height:1;margin-top:6px}
+.ig-cycle{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.ig-chip{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:.9rem;line-height:1.5}
+.ig-chip.hot{background:linear-gradient(120deg,var(--pink),var(--pink-deep));color:#fff;border-color:transparent}
+.ig-carrow{color:var(--pink-deep);font-weight:900}
+.ig-cnote{text-align:center;color:var(--ink-soft);font-size:.85rem;margin-top:14px;line-height:1.6}
+.article.expanded .body{display:block}
+.readmore{margin-top:12px;background:none;border:none;color:var(--pink-deep);font-weight:700;cursor:pointer;font-size:.9rem;padding:8px 4px}
+
+/* ---------- manager ---------- */
+#managerBtn{position:fixed;right:16px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 18px);z-index:80;background:var(--pink-deep);color:#fff;border:none;border-radius:999px;padding:13px 20px;font-weight:700;font-size:.92rem;cursor:pointer;box-shadow:0 10px 26px rgba(232,67,127,.4);min-height:48px}
+.edit-tools{display:none;gap:8px;margin-top:6px}
+body.editing .edit-tools{display:flex}
+.edit-tools button,.add-btn{border:1.5px solid var(--pink);background:var(--pink-pale);color:var(--pink-deep);border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:.82rem;min-height:36px}
+.edit-tools button.danger{border-color:#e05252;color:#c62828;background:#fdecec}
+.add-btn{display:none;margin:0 0 16px}
+body.editing .add-btn{display:inline-block}
+body.editing .card,body.editing .tl-body,body.editing .article{outline:2px dashed var(--pink);outline-offset:3px}
+.manager-panel{display:none;background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);margin-top:18px}
+body.editing .manager-panel{display:block}
+.manager-panel h3{margin-bottom:12px;color:var(--pink-deep)}
+.manager-panel label{display:block;font-size:.85rem;font-weight:700;margin:12px 0 6px}
+.manager-panel input,.manager-panel textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:var(--bg);color:var(--ink)}
+.manager-panel .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* ---------- modal / lightbox ---------- */
+.overlay{position:fixed;inset:0;background:rgba(43,10,24,.72);z-index:100;display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(4px)}
+.overlay.show{display:flex}
+.modal{background:var(--card);border-radius:24px;max-width:520px;width:100%;max-height:88vh;overflow:auto;padding:26px;box-shadow:var(--shadow)}
+.modal h3{color:var(--pink-deep);margin-bottom:14px}
+.modal label{display:block;font-size:.85rem;font-weight:700;margin:12px 0 6px}
+.modal input,.modal textarea,.modal select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;background:var(--bg);color:var(--ink);min-height:44px}
+.modal .row{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.lightbox-img{max-width:min(92vw,760px);max-height:82vh;border-radius:18px;box-shadow:var(--shadow)}
+.lightbox-cap{color:#fff;text-align:center;margin-top:12px;font-weight:700}
+.close-x{position:absolute;top:14px;right:14px;background:var(--card);border:1.5px solid var(--line);width:44px;height:44px;border-radius:50%;font-size:1.1rem;cursor:pointer;color:var(--ink)}
+#galleryEditTools{flex-wrap:wrap;max-width:100%}
+.toast{position:fixed;left:50%;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 84px);transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:999px;font-size:.88rem;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:120;max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ---------- cursor fx, magnetic buttons, reveal ---------- */
+#fxCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
+#cursorRing{position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border:2px solid var(--pink-deep);border-radius:50%;box-shadow:0 0 14px rgba(232,67,127,.45),inset 0 0 10px rgba(255,143,184,.35);z-index:95;pointer-events:none;opacity:0;will-change:transform;transition:opacity .25s ease}
+#cursorRing::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--pink-deep);box-shadow:0 0 8px rgba(232,67,127,.8)}
+body.cursor-on #cursorRing{opacity:1}
+.cursor-echo{position:fixed;width:38px;height:38px;margin:-19px 0 0 -19px;border:2px solid var(--pink);border-radius:50%;z-index:94;pointer-events:none;animation:cursorEcho .55s ease-out forwards}
+@keyframes cursorEcho{from{opacity:.55;transform:scale(.72)}to{opacity:0;transform:scale(1.25)}}
+.btn{position:relative;overflow:hidden;transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease,background .2s ease}
+.btn::after{content:"";position:absolute;top:0;left:-90%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:btnShine 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes btnShine{0%,55%{left:-90%}88%,100%{left:140%}}
+.contact-card{transition:transform .25s cubic-bezier(.34,1.56,.64,1),border-color .2s ease}
+#projectGrid .card{will-change:transform}
+.fx-on .reveal{transform:translateY(26px);transition:transform .7s cubic-bezier(.2,.8,.3,1)}
+.fx-on .reveal.in{transform:none}
+@media (prefers-reduced-motion: reduce){.btn::after{animation:none;display:none}.fx-on .reveal{transform:none;transition:none}}
+footer{text-align:center;color:var(--ink-soft);font-size:.85rem;margin-top:70px;line-height:1.9;position:relative;z-index:1}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<canvas id="fxCanvas" aria-hidden="true"></canvas>
+<div id="cursorRing" aria-hidden="true"></div>
+
+<nav>
+  <a href="#about">关于我</a>
+  <a href="#projects">项目作品</a>
+  <a href="#experience">实践经历</a>
+  <a href="#book">电商图册</a>
+  <a href="#gallery">视频作品</a>
+  <a href="#contact">联系我</a>
+  <a href="#articles">行业判断</a>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <header class="hero">
+    <div>
+      <span class="kicker">你好呀，欢迎来到我的小站 ♡</span>
+      <h1>我是 <span class="name">黄佳莹</span><br>一个把想法<br>做成作品的人</h1>
+      <p class="sub">喜欢粉色、喜欢动漫，也喜欢把学到的 AI 本事变成真正能用的东西：做 Skill、做网页、拍视频、写判断。这里放着我的项目、经历和作品，慢慢看～</p>
+      <div class="tags"><span>AI Skill 开发</span><span>电商视觉</span><span>视频创作</span><span>前端小站</span><span>内容写作</span></div>
+      <div class="hero-btns">
+        <a class="btn" href="#projects">看看我的项目 ↓</a>
+        <a class="btn ghost" href="https://github.com/85huangjiaying" target="_blank" rel="noopener">GitHub 主页</a>
+      </div>
+    </div>
+    <div class="avatar-wrap" id="avatarWrap">
+      <div class="avatar-stage" id="avatarStage">
+        <div class="avatar-glow" id="avatarGlow"></div>
+        <div class="avatar-tilt" id="avatarTilt">
+          <div class="avatar-bounce" id="avatarBounce">
+            <div class="avatar-breathe">
+              <div class="avatar-frame" id="avatarFrame" role="button" tabindex="0" aria-label="动漫版的黄佳莹，点一下跟她打个招呼" title="点我一下试试">
+                <div class="avatar-face" id="avatarFace">
+                  <img class="avatar-img" id="avatarImg" src="assets/avatar.webp" alt="黄佳莹的动漫形象：长发、粉色毛衣、珍珠蝴蝶结耳环" />
+                  <span class="lid l" aria-hidden="true"></span><span class="lid r" aria-hidden="true"></span>
+                  <span class="blush l" aria-hidden="true"></span><span class="blush r" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="avatar-bubble" id="avatarBubble" aria-hidden="true">你好呀，我是佳莹 ♡</div>
+        <div class="avatar-badge">这是动漫版的我 ✿</div>
+      </div>
+      <p class="avatar-hint">鼠标滑一滑：她的眼睛会跟着你 · 点她一下，她会跟你打招呼</p>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head"><h2>关于我</h2><p>个人简介</p></div>
+    <div class="about">
+      <p>我是<b>黄佳莹</b>。过去这段时间，我把大部分精力放在一件事上：<b>把 AI 从“会聊天”变成“会干活”</b>。我跟着 AI 夜校系统学了 10 节课、17 个半小时，又把学到的方法沉淀成一个个可以复用的 Skill——做 PPT 的、找 B-roll 素材的、策划 MG 动画的，每一个都经过真实测试、推到了自己的 GitHub 上。</p>
+      <p>除了写工具，我也做内容和视觉：拍电商图片、剪口播视频、写行业判断文章。我的观点一直没变——<b>通用 AI 只能给你 60 分，剩下的 40 分，得靠自己的经验和判断补上</b>。这个小站，就是我补的那 40 分的一部分。</p>
+      <div class="about-grid">
+        <div class="stat"><div class="num">5+</div><div class="lbl">开源项目 / Skill</div></div>
+        <div class="stat"><div class="num">227</div><div class="lbl">沙盘心世界沙具</div></div>
+        <div class="stat"><div class="num">3918</div><div class="lbl">AI 夜校知识点整理</div></div>
+      </div>
+      <div class="resume-bar">
+        <span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></span>
+        <div class="rtxt">
+          <div class="rt">我的简历</div>
+          <div class="rd">黄佳莹 · 数字媒体技术 — 内容生产 · AI 工具实践 · 电商运营（PDF 文件）</div>
+        </div>
+        <div class="rbtns">
+          <button class="btn" id="viewResumeBtn" type="button">查看简历</button>
+          <a class="btn ghost" href="assets/resume.pdf" download="黄佳莹-简历.pdf">下载简历</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head"><h2>项目作品</h2><p>都在 GitHub 上，点开就能看</p></div>
+    <button class="add-btn" data-add="projects">＋ 新增项目</button>
+    <div class="grid" id="projectGrid"></div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="sec-head"><h2>实习与实践经历</h2><p>实习与项目实践都在这里，后续有新的实习可以在管理模式里补上</p></div>
+    <button class="add-btn" data-add="experience">＋ 新增经历</button>
+    <div class="timeline" id="expList"></div>
+  </section>
+
+  <!-- BOOK -->
+  <section id="book">
+    <div class="sec-head"><h2>电商图册</h2><p>一本电商类目的图册，装订成了一本小书——点封面打开，点页面或按钮翻页</p></div>
+    <div class="book-zone">
+      <div class="book-scene">
+        <div class="book" id="bookEl" aria-label="电商图片小书"></div>
+      </div>
+      <div class="book-controls">
+        <button class="btn ghost" id="bookPrev">← 上一页</button>
+        <span class="pageinfo" id="bookInfo">封面</span>
+        <button class="btn" id="bookNext">翻开看看 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="sec-head"><h2>视频作品</h2><p>立体环绕视频墙——拖动可以转，点任意一个放大播放；新视频在管理模式里添加</p></div>
+    <button class="add-btn" data-add="gallery">＋ 新增视频</button>
+    <div class="ring-zone">
+      <div class="ring-scene" id="ringScene"><div class="ring" id="ringEl"></div></div>
+      <div class="ring-empty" id="ringEmpty">
+        <div class="play-ic">▶</div>
+        <div class="t">视频作品陆续更新中</div>
+        <p class="d">点右下角「管理作品」把视频链接加进来，这里就会变成会转的立体视频环，点任意一个就能放大播放。</p>
+      </div>
+      <p class="ring-hint" id="ringHint">← 拖动旋转 · 点击放大播放 →</p>
+      <div class="edit-tools" id="galleryEditTools" style="justify-content:center"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="sec-head"><h2>联系我</h2><p>点微信卡片复制微信号，点邮箱卡片复制邮箱，GitHub 直接点开</p></div>
+    <div class="contact-row">
+      <button class="contact-card" id="wechatCard" type="button">
+        <span class="ic" style="background:#07c160"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.7 4C5 4 2 6.6 2 9.8c0 1.8 1 3.4 2.5 4.5L4 17l2.9-1.4c.6.2 1.2.2 1.8.2h.5A6.3 6.3 0 0 1 9 14.6c0-3.6 3.2-6.5 7.2-6.5h.6C15.9 5.6 12.6 4 8.7 4Zm7.5 5.4c-3.2 0-5.8 2.3-5.8 5.2s2.6 5.2 5.8 5.2c.6 0 1.2-.1 1.7-.2L15 21v-2.4c1.4-.9 2.3-2.3 2.3-3.9 0-3-2.6-5.3-5.8-5.3h4.7ZM6.6 8.2a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm4.7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm2.6 4.6a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Zm4.6 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8Z"/></svg></span>
+        <span class="t">微信</span><span class="d" id="wechatText">微信号：BJYX4288（点我复制）</span>
+      </button>
+      <button class="contact-card" id="emailCard" type="button">
+        <span class="ic" style="background:#ff6b9d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+        <span class="t">邮箱</span><span class="d" id="emailText">2366140362@qq.com（点我复制）</span>
+      </button>
+      <a class="contact-card" href="https://github.com/85huangjiaying" target="_blank" rel="noopener">
+        <span class="ic" style="background:#4a2436"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></span>
+        <span class="t">GitHub</span><span class="d">github.com/85huangjiaying</span>
+      </a>
+    </div>
+    <p class="mail-fallback">想直接写信？<a id="emailMailto" href="mailto:2366140362@qq.com">打开邮件 App 给我发邮件 →</a><br>如果在 App 里点不开，先点上面的邮箱卡片复制地址，再去邮箱里粘贴到收件人就能发。</p>
+    <div class="manager-panel" id="contactPanel">
+      <h3>联系方式设置（管理模式）</h3>
+      <label for="wechatInput">微信号</label>
+      <input id="wechatInput" placeholder="填你的微信号，访客点卡片就能复制" />
+      <label for="emailInput">邮箱</label>
+      <input id="emailInput" placeholder="填你的邮箱，访客点卡片就能复制" />
+      <div class="row">
+        <button class="btn" id="saveContact" type="button">保存联系方式</button>
+        <button class="btn ghost" id="exportBtn" type="button">导出全部作品数据</button>
+        <label class="btn ghost" for="importFile" style="cursor:pointer">导入数据</label>
+        <input type="file" id="importFile" accept=".json" style="display:none" />
+      </div>
+      <p style="color:var(--ink-soft);font-size:.85rem;line-height:1.7;margin:14px 0 0">小提示：这个页面是静态网页，在管理模式里改的内容只在当前这次打开里生效。改完点「导出全部作品数据」把 JSON 存好，下次打开点「导入数据」就能恢复；想让改动对所有访客生效，把导出的内容发我，我帮你更新到页面里。</p>
+    </div>
+  </section>
+
+  <!-- ARTICLES -->
+  <section id="articles">
+    <div class="sec-head"><h2>行业判断</h2><p>我对行业的一些见解 点击标题 展开全文</p></div>
+    <button class="add-btn" data-add="articles">＋ 新增文章</button>
+    <div id="articleList"></div>
+  </section>
+
+  <footer>黄佳莹 · 个人小站 ♡<br>项目与作品持续更新中</footer>
+</main>
+
+<button id="managerBtn" type="button">✎ 管理作品</button>
+<div class="toast" id="toast"></div>
+
+<!-- lightbox -->
+<div class="overlay" id="lightbox" role="dialog" aria-modal="true">
+  <button class="close-x" data-close="lightbox" aria-label="关闭">✕</button>
+  <div>
+    <img class="lightbox-img" id="lightboxImg" src="assets/avatar.webp" alt="" />
+    <video class="lightbox-img" id="lightboxVideo" src="" controls style="display:none"></video>
+    <div class="lightbox-cap" id="lightboxCap"></div>
+  </div>
+</div>
+
+<!-- resume viewer: shown in-page because a target=_blank tab out of this
+     sandboxed frame is swallowed and lands on about:blank -->
+<div class="overlay" id="resumeOverlay" role="dialog" aria-modal="true" aria-label="黄佳莹的简历">
+  <div class="resume-view">
+    <div class="rv-head">
+      <span class="rv-title">黄佳莹 · 简历</span>
+      <a class="btn" href="assets/resume.pdf" download="黄佳莹-简历.pdf">下载 PDF</a>
+      <button class="close-x" data-close="resumeOverlay" aria-label="关闭简历" type="button">✕</button>
+    </div>
+    <img src="assets/resume-page.jpg" alt="黄佳莹的简历：一页 A4，含核心竞争力、工作经历、项目经历、专业技能与自我评价" />
+    <div class="rv-foot">
+      <a class="btn ghost" href="assets/resume.pdf" download="黄佳莹-简历.pdf">下载简历 PDF</a>
+    </div>
+  </div>
+</div>
+
+<!-- edit form -->
+<div class="overlay" id="formOverlay" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 id="formTitle">编辑</h3>
+    <div id="formFields"></div>
+    <div class="row">
+      <button class="btn" id="formSave" type="button">保存</button>
+      <button class="btn ghost" data-close="formOverlay" type="button">取消</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= DATA ================= */
+/* Infographics for the imagination article, redrawn as in-page HTML/CSS from
+   the author's own original figures (same wording, site pink palette, no
+   watermark). Placement: team figure after the "团队B把AI当作…媒介" paragraph,
+   questions figure after the "从一匹马到一个世界" paragraph, pyramid after
+   the "最稀缺的资产，最坚固的护城河，最硬的通货" paragraph. */
+var IG_TEAM = '<figure class="ig"><div class="ig-title">如何利用AI进行创业成功？</div><div class="ig-vs"><div class="ig-team ta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg><div class="ig-tname">团队A</div><div class="ig-tview">将AI视为工具</div><p class="ig-tdo">用AI做智能客服，优化现有流程</p><div class="ig-tnum">年收入 100万美元</div></div><div class="ig-badge">VS</div><div class="ig-team tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg><div class="ig-tname">团队B</div><div class="ig-tview">将AI视为媒介</div><p class="ig-tdo">用AI创造“虚拟治疗师”，让用户与逝去亲人对话，获得心理治疗效果</p><div class="ig-tnum">估值 10亿美元</div></div></div></figure>';
+var IG_ASK = '<figure class="ig"><div class="ig-title">我应该如何向AI提问以获得最佳结果？</div><div class="ig-ask-row"><span class="ig-pill p1">普通提问</span><p class="ig-q">“帮我画一匹马。”</p><p class="ig-r"><span class="ig-arrow">→</span>获得生物学上准确的马，但缺乏创造力。</p></div><div class="ig-ask-row"><span class="ig-pill p2">优秀提问</span><p class="ig-q">“帮我画一匹挣脱缰绳、踏着星辰、眼神中带着对自由的渴望和不羁的野性的马。”</p><p class="ig-r"><span class="ig-arrow">→</span>获得具有艺术性和故事感的马。</p></div><div class="ig-ask-row"><span class="ig-pill p3">想象提问</span><p class="ig-q">“如果马的进化方向不是更高更快，而是与宇宙共生呢？设计一个‘星辰马’种族，它们的身体是半透明的晶体，体内流淌着液态的星云……请展示它们在木星风暴中迁徙的场景。”</p><p class="ig-r"><span class="ig-arrow">→</span>获得一个充满想象力的世界观，可以衍生出各种媒体。</p></div></figure>';
+var IG_PYRAMID = '<figure class="ig"><div class="ig-title">想象力金字塔</div><div class="ig-pyr"><div class="ig-layer l5"><b>硬通货</b><span>在AI时代最有价值的货币</span></div><div class="ig-layer l4"><b>坚固的护城河</b><span>保护个人优势的强大屏障</span></div><div class="ig-layer l3"><b>稀缺资产</b><span>在AI时代最稀缺的资源</span></div><div class="ig-layer l2"><b>独特想象力</b><span>在AI时代脱颖而出的关键</span></div><div class="ig-layer l1"><b>算法均等</b><span>算法的开源可用性</span></div></div></figure>';
+/* Infographics for the Skill article, drawn in-page in the same pink style.
+   Placement (0-based paragraph index in the blank-line-split body):
+   brain-vs-Skill after paragraph 6 ("更贵的是这个…复利"), four steps after
+   paragraph 16 ("第四步，踩坑就更新…"), compound cycle after paragraph 18
+   ("变化很明显…"). */
+var IG_BRAIN = '<figure class="ig"><div class="ig-title">脑子 vs Skill</div><div class="ig-vs"><div class="ig-team ta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></svg><div class="ig-tname">脑子</div><div class="ig-tview">临时缓存</div><p class="ig-tdo">会忘 · 会走样 · 换个场景就归零</p><div class="ig-tnum">单利 · 每次从零开始</div></div><div class="ig-badge">VS</div><div class="ig-team tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg><div class="ig-tname">Skill</div><div class="ig-tview">写下来的方法</div><p class="ig-tdo">步骤 · 标准 · 验证，全在里面</p><div class="ig-tnum">复利 · 可复用、可测试、可改进</div></div></div></figure>';
+var IG_STEPS = '<figure class="ig"><div class="ig-title">写一个 Skill 的四步</div><div class="ig-step"><span class="ig-snum">1</span><span class="ig-stxt">让 AI 反问，挖出经验</span></div><div class="ig-sarrow">↓</div><div class="ig-step"><span class="ig-snum">2</span><span class="ig-stxt">拆成字段：步骤 / 标准 / 边界 / 失败模式</span></div><div class="ig-sarrow">↓</div><div class="ig-step"><span class="ig-snum">3</span><span class="ig-stxt">跑起来、测起来、改根因</span></div><div class="ig-sarrow">↓</div><div class="ig-step"><span class="ig-snum">4</span><span class="ig-stxt">踩坑就更新</span></div></figure>';
+var IG_CYCLE = '<figure class="ig"><div class="ig-title">经验复利</div><div class="ig-cycle"><span class="ig-chip">做完</span><span class="ig-carrow">→</span><span class="ig-chip">沉淀成 Skill</span><span class="ig-carrow">→</span><span class="ig-chip">下次复用</span><span class="ig-carrow">→</span><span class="ig-chip">踩坑更新</span><span class="ig-carrow">→</span><span class="ig-chip hot">越用越准</span></div><div class="ig-cnote">↻ 越用越准，再回到下一次「做完」，循环往上走</div></figure>';
+var DATA = {
+  contact: { wechat: "BJYX4288", email: "2366140362@qq.com" },
+  projects: [
+    { title: "沙盘心世界", tag: "互动网页 · 心理测评", desc: "一个可以亲手摆的心理沙盘：选天气、塑地形，从 227 件沙具里摆下此刻的心意，最后生成一份专属的内心画像报告。已经升级成 3D 立体版，带雨声、风声、鸟鸣和背景音乐。", link: "https://85huangjiaying.github.io/sha-pan-xin-shi-jie/", linkText: "打开网页玩一玩" },
+    { title: "Keynote PPT Skill", tag: "AI Skill · 设计", desc: "把发布会级 PPT 的设计方法沉淀成可复用的 AI Skill：5 个发布会模板、54 页实测渲染通过，配套测试 81 项全过，已开源。", link: "https://github.com/85huangjiaying/keynote-ppt", linkText: "GitHub 仓库" },
+    { title: "口播 B-roll 选片 Skill", tag: "AI Skill · 视频", desc: "读逐字稿、规划画面节拍、去真实素材库搜片并逐一核验，再按时间码对齐，输出可编辑的选片板和剪辑清单，让口播视频配画面不再靠感觉。", link: "https://github.com/85huangjiaying/talking-head-broll", linkText: "GitHub 仓库" },
+    { title: "硬核 MG 动画 Skill", tag: "AI Skill · 动画", desc: "把一句文案识别成语义信号，组合方法栈，生成 MiniMax H3 能直接执行的 4–15 秒 MG 动画导演方案；第一个真实方案自评 89 分、验证一次通过。", link: "https://github.com/85huangjiaying/hardcore-mg-skill", linkText: "GitHub 仓库" },
+    { title: "AI 夜校知识图谱", tag: "内容 · 整理", desc: "把 10 节 AI 夜校课程整理成一张 3918 个知识点的思维导图和一份 56 页总结文档，每条知识点都标注了出自哪节课，可以按课切换、逐层展开、跨课搜索。", link: "https://github.com/85huangjiaying", linkText: "去 GitHub 看更多" }
+  ],
+  experience: [
+    { role: "AI 工具与 Skill 开发实践", org: "个人项目 · 2026 年持续进行", desc: "独立完成多个 AI Skill 的设计、测试与开源发布：走分支开发、验证通过再合并的流程，测试全过才上线；其中沙盘心世界从平面版一路迭代到 3D 版，按真实使用反馈改了五轮以上。" },
+    { role: "电商视觉与图片创作", org: "电商图片作品积累", desc: "围绕粉调氛围做商品平铺与场景图：护肤、包包配饰、彩妆、毛绒小物等品类，注重构图、光线和成套的视觉统一，作品收在下方图册里。" },
+    { role: "视频拍摄与剪辑", org: "日常与主题短片", desc: "用 DJI Osmo Pocket 3 拍摄日常与主题短片，尝试库洛米主题房、魔法学院风等造型场景；同时探索口播 B-roll 选片与 MG 动画在短片里的用法。" }
+  ],
+  gallery: [
+    { type: "video", src: "assets/video-01.mp4", cap: "活力28洗衣液 · 直播故事片" },
+    { type: "video", src: "assets/video-02.mp4", cap: "蟹黄方便面 · 广告片" },
+    { type: "video", src: "assets/video-03.mp4", cap: "清远 · 城市宣传片" },
+    { type: "video", src: "assets/video-04.mp4", cap: "弧形刷头电镀手柄牙刷" },
+    { type: "video", src: "assets/video-05.mp4", cap: "修洁万毛抑菌牙刷" }
+  ],
+  articles: [
+    { title: "花了 17 个半小时上 AI 夜校，我只记住了一件事", date: "2026 年 12 月", excerpt: "10 节课、3918 个知识点，最后沉淀下来的只有一句：工具会过时，判断不会。", body: "17 个半小时，10 节课，我记满了笔记，也整理出了 3918 个知识点的思维导图。但如果只能带走一件事，那就是：AI 给出的是平均答案，而你要的是自己的答案。\n\n课上讲的方法、工具、提示词，半年后可能全换一遍。真正留下来的，是你看问题的角度——先想清楚要解决谁的什么问题，再去挑工具，而不是反过来。\n\n所以我后来做的每个 Skill，第一页写的都不是功能，而是它替谁省了哪一步、补了哪块判断。这大概就是这 17 个半小时最值钱的地方。" },
+    { title: "通用 AI 只能给你 60 分，剩下的 40 分得自己补", date: "2026 年 12 月", excerpt: "这是我在做 MG 动画方案时最深的体会：AI 的产出是起点，不是成品。", body: "这句话最初是我给一个 MG 动画方案做自评时写下的口径：画面里 60 分的东西，通用 AI 直接就能给；剩下的 40 分——节奏对不对、梗准不准、有没有编造原文没有的东西——只能靠人来把关。\n\n我越来越觉得，这就是接下来几年最关键的分工：AI 负责把产量拉满，人负责把判断拉满。谁的 40 分补得好，谁的作品就认得出是谁做的。\n\n补这 40 分没有捷径，就是一次次真实地做、真实地验、真实地改。我这个小站里的每个项目，都是这么磨出来的。" },
+    { title: "为什么我开始把经验做成 Skill", date: "2026 年 12 月", excerpt: "经验放在脑子里会忘、会走样；做成 Skill，它就能被复用、被测试、被改进。", images: [
+      { html: IG_BRAIN, after: 6 },
+      { html: IG_STEPS, after: 16 },
+      { html: IG_CYCLE, after: 18 }
+    ], body: "经验越多，就越值钱吗？\n\n我以前也以为是。做了几个项目之后，我发现不是。\n\n十年经验和一年经验用十年，看起来都是“有经验”，其实完全是两回事。前者是十次不一样的仗打出来的判断，后者是同一件事重复了十遍。次数不等于深度，重复不等于积累。\n\n经验放在脑子里，根本不值钱——它会忘、会走样，换个场景就归零。忙了一阵子，脑子里攒了一堆“我好像做过”，一到要动手的时候，又得从头摸索。\n\n问题不在你记性差，问题在经验本身的形态。\n\n经验是隐性的、情境化的、带直觉的。你做 PPT 的时候知道“这页太满了”，做视频的时候知道“这句口播不对味”，但你说不出来“满”的标准是什么、“不对味”到底差在哪。脑子记的是故事，不是规则；是感觉，不是标准。下次换个题目，感觉还在，规则没留下，就得重新推理一遍。\n\n更贵的是这个：不沉淀的经验是单利，每次从零开始；沉淀下来的经验是复利，每次都在上一次的基础上。\n\n后来我换了个做法：每做完一类事，就把它沉淀成一个 Skill。\n\n先把概念拉齐：Skill 是什么？说白了，它就是一本书，一本技能。做小锅米线，就翻小锅米线那一页；做烤羊腿，再翻烤羊腿那一页。不用整本书背下来，用哪页翻哪页。\n\n但它不是模板，也不是笔记。模板是死的格式，只能套；笔记是散的记录，只能看；Skill 是“下次怎么做 + 怎么判断好坏”——步骤、标准、边界、失败模式，全在里面。\n\n网上有篇文章说得更直白：每次写提示词，就像每次点咖啡都要说一遍“少冰、不加糖、换燕麦奶”；Skill 就是把这个搭配存成“我的常喝”，下次直接点就行。\n\n我的理解是：Skill 就是把“我是怎么做成的”写下来，写成 AI 下次能直接照着干的步骤。\n\n我现在的做法，分四步。\n\n第一步，先让 AI 反问我，把经验挖出来。别自己闷头写，让 AI 一轮一轮追问你，像挤牙膏一样，把脑子里那些“我以为不用说”的东西榨出来。你写得清楚，AI 才清楚；你脑子迷糊，AI 也会迷糊。挖的时候重点不是“我做了什么”，而是“我当时是怎么判断的”——判断标准才是经验里最值钱的部分，也是最难说出口的部分。\n\n第二步，拆成字段。步骤写清楚、标准定下来、边界写明白、失败模式列出来。说白了，Skill 不是一篇感想，是一份“下次照着做就能出同样结果”的说明书——触发条件是什么、需要什么输入、按哪几步走、什么情况下不适用、怎么验收，都得写明白。\n\n第三步，跑起来、测起来。跑通一次不算，要测：PPT Skill 我测了 81 项，B-roll 选片有自己的核验清单，MG 动画有验证器守门。测的时候要拆维度、打分、拉表，别凭感觉——感觉会骗你，分数不会。效果不好，先定位根因再改，别只打补丁——只加规则不改根因，1+1 还是等于 3。\n\n第四步，踩坑就更新。每次做完，提炼一条可复用的 Skill、一条踩坑记忆，写回去。Skill 不是写完就完事的文档，是越用越准的活东西。模型会更新，平台会变，去年好用的做法今年可能就过时了——过时的 Skill 不更新，比没有 Skill 更害人，因为它会让你很有信心地做错事。\n\n不是所有事都值得做成 Skill。只做三类：高频的、重复的、有规律的。一次性、靠灵感、没规律的事，写下来也是负担。做 Skill 也要收敛，别贪多求全——十个半吊子的 Skill，不如一个真正跑通过的。\n\n变化很明显：经验一旦变成可测试的东西，质量就不再靠状态。\n\n所以我判断，未来值钱的不是某一次的产出，而是这种能反复产出好结果的「个人方法库」。这也是我会一直往 GitHub 上放东西的原因。\n\n如果说想象力决定了 AI 在你手里的上限，那 Skill 决定的是你的下限和复利——上限让你走得远，下限让你每次都不翻车，复利让你越做越轻松。\n\n经验放在脑子里，是消耗品；做成 Skill，才是资产。\n\n记忆告诉 AI“上次发生了什么”，Skill 告诉 AI“下次按这个流程执行”。一个负责记得，一个负责干活。\n\n你今天做完的哪件事，明天还会再做一遍？别让它只留在脑子里。把它写下来，写成 Skill——写完那一刻，它就不再是“你做过的事”，而是“你随时能再做一遍的能力”。" },
+    { title: "未来的AI淘汰的不再是“人”，而是“没有想象力的人”", date: "2026 年 12 月", excerpt: "AI 的能力上限，永远不会超过使用者的想象力范围。", images: [
+      { html: IG_TEAM, after: 20 },
+      { html: IG_ASK, after: 34 },
+      { html: IG_PYRAMID, after: 47 }
+    ], body: "我最近在思考一个问题，在AI时代能够真正和别人拉开差距的东西是什么？\n\n是比别人学习更多AI工具吗？不是，\n\n会用AI的人不会被淘汰？我花了三个月验证，发现这是个温柔的陷阱\n\n而是现在的AI正在从“少数人的玩具”变成“全民工具”，身边已经有越来越多的人学会用AI写文章、生图片、做视频、跑代码等各种操作，这是无法阻挡的时代趋势。\n\n但是我也发现一个客观事实：其实大多数人都只是把AI当作一个聊天机器人、或者用来生成一些要写的文章、画几张图片、生成些简单代码玩一下。\n\n这有错吗？当然没有错，相反大家都做的很对，懂得把使用AI技术结合到自己生活工作中，甚至让AI帮助总结文章视频的核心内容，大幅提高工作和学习的效率。\n\n只是现如今的AI“智力”早已超越了大部分人，但大部分人只想到用它来干着最重复性的优化工作。\n\n这就像你免费聘请了几位知识渊博的博士，却只是用让它们来做些实习生的活。\n\n这当然很“赚”，无论是让它帮你搜集资料还是帮你分析市场，你都在用较低的成本就可以获得一些以前要花“高价”才能获得的优质产出。\n\n比如投资者让AI分析现有市场数据，创业者让AI优化业务流程，设计师让AI生成符合当前审美的作品......这些实际应用都很有用，但却完全没有触及AI真正的潜力。\n\n就像之前掀起的提示词热潮，很多人开始明白决定模型输出结果的好坏关键在于你给的prompt。\n\n而prompt的背后是你所提的问题，如果你的问题本身很小，那么AI给出的答案也只会在小框架内打转。\n\n但问题的背后考验不止是你的专业知识、业务经验、思维方式，更是考验你的想象力。\n\n在这个AI能力快速普适化的未来，技术差距将会迅速缩小，人与人之间的想象力差距则成为决定性因素。\n\n也就是如今决定AI输出价值高低的，不再是模型本身，而是我们能给它提出一个多大的“问题”，或者说，一个多伟大的“愿景”。\n\n这个才是同样的基础模型，在不同人手中会产生完全不同的价值。\n\n例如在2023年，硅谷有两个AI创业团队，拿到同样的大模型API，同样的资金，同样的技术背景。\n\n团队A：用AI做智能客服，优化现有流程，年收入100万美元。\n\n团队B：用AI创造\"虚拟治疗师\"，让用户与逝去亲人对话，获得心理治疗效果，估值10亿美元。\n\n两个团队的差距在哪？不是技术，而是对AI想象力的维度。\n\n团队A把AI当作\"更高效的工具\"来创业，团队B把AI当作\"重新定义世界的媒介\"发挥。\n\n就算AI是个工具，但你给它“更精准的推荐算法”的想象，它就能帮你搭建出强大的工具；你给它“创建人和虚拟之间的链接”的想象，它才可能帮你构建出伟大的蓝图。\n\nAI的能力上限，永远不会超过使用者的想象力范围。\n\n可惜的是大多数人在成长过程中，已经被各种所谓的“标准答案”驯化了，失去了天生的创造力。\n\n于是他们看到AI时，第一反应是：“这不就是一个聊天机器人吗？”、“我怎么用它提高一点效率？”、“它未来会不会替代我工作？”\n\n这种“所见即所得\"的思维注定只能把AI当作拐杖，而不是翅膀。\n\n毕竟能够决定AI输出价值高低的，不是模型本身，而是我们能给它提出一个多大的“问题”，或者说，一个多伟大的“愿景”。\n\nprompt是人与AI交互的方式，抛去一切形式结构，提问的背后就是你的想象程度：\n\n• 普通的提问者： “帮我画一匹马。”\n\nAI会给你一匹完美的、符合生物学定义的马。\n\n• 优秀的提问者： “帮我画一匹挣脱缰绳、踏着星辰、眼神中带着对自由的渴望和不羁的野性的马。”\n\nAI会给你一张充满故事感和艺术张力的作品。\n\n• 充满想象的提问者： “如果马的进化方向不是更高更快，而是与宇宙共生呢？设计一个“星辰马”种族，它们的身体是半透明的晶体，体内流淌着液态的星云，它们不吃草，而是通过吸收恒星的光芒来获取能量。请展示它们在木星风暴中迁徙的场景。”\n\nAI给你的，将是一个全新的世界观，一个可以衍生出电影、游戏、甚至哲学的宏大概念。\n\n这里从“一匹马”到“一个世界”，技术的边界从未改变，改变的是提问者脑海中的那幅对马的现象。\n\n毕竟AI本身无法创新，它只是你在拥有“神笔马良”后的画作，而想象力，才是那个点燃反应的火花。\n\n可悲的是，想象力，这个人类与生俱来的终极生产力，正在被我们大多数人主动或被动地抛弃。\n\n我们的教育体系、工作流程，都在训练我们成为一个“标准答案”的寻找者。\n\n从小到大，我们被告知什么是“对”的，什么是“错”的，什么是“可能的”，什么是“不可能的”。\n\n我们的大脑被规训得“所见即所得”，无法再进行那些看似“稀奇古怪”的思考。\n\n当你看到杯子，你想到的是喝水；而一个拥有想象力的孩子，可能会想到它是一个城堡的塔楼，一个关押蚂蚁的监狱，一个传声筒。\n\n在AI时代，后者的思维方式，远比前者更有价值。因为“用杯子喝水”这件事，AI比你做得好一万倍；而把杯子想象成城堡，才是AI无法独立完成的、属于人类的“魔法”。\n\n真正的创新，也从来不是用AI去更好地重复已有的模式，而是如何利用AI，去实现那些曾经只存在于我们脑海中“稀奇古怪”的想法。\n\n你想过把DNA序列和音乐旋律结合，谱写一首“生命的交响曲”吗？\n\n你想过模拟一个没有“谎言”概念的社会，看它将如何演化吗？\n\n你想过用AI设计一个能根据主人情绪变色的建筑外墙吗？\n\n未来技术的发展终将趋于平均，算法会不断开源，但是当所有人都能用上同样强大的模型时，唯一能让你脱颖而出的，是你独一无二的想象力。\n\n你自身的想象力，才是你在AI时代最稀缺的资产，最坚固的护城河，最硬的通货。\n\n谁能想象出最疯狂的可能性，谁就能获得最大的回报。\n\n所以在AI时代，真正决定未来的，是：\n\n你敢不敢提出一个足够大的问题。\n\nAI的天花板，\n永远不是AI，\n而是你。\n\n最后，如果这篇文章让你有所思考，欢迎转发给更多AI感兴趣的朋友。\n\n想象力的时代，需要更多有想象力的人！" }
+  ]
+};
+
+var BOOK_PAGES = [
+  { src: "assets/book-01.jpg", cap: "强力去渍系列 · 凹凸曲线刷柄" },
+  { src: "assets/book-02.jpg", cap: "强力去渍系列 · 波浪刷毛特写" },
+  { src: "assets/book-03.jpg", cap: "强力去渍系列 · 去渍硬毛亮白" },
+  { src: "assets/book-04.jpg", cap: "强力去渍系列 · 7 天强力去渍" },
+  { src: "assets/book-05.jpg", cap: "强力去渍系列 · 大头硬毛主图" },
+  { src: "assets/book-06.jpg", cap: "鎏金轻奢系列 · 三重分区主图" },
+  { src: "assets/book-07.jpg", cap: "鎏金轻奢系列 · 质感手柄手持图" },
+  { src: "assets/book-08.jpg", cap: "鎏金轻奢系列 · 高密小尖头特写" },
+  { src: "assets/book-09.jpg", cap: "鎏金轻奢系列 · 复古罗马" },
+  { src: "assets/book-10.jpg", cap: "鎏金轻奢系列 · 复古三色全套" },
+  { src: "assets/book-11.jpg", cap: "红运羊年系列 · 红运护齿四色" },
+  { src: "assets/book-12.jpg", cap: "红运羊年系列 · 模特手持图" },
+  { src: "assets/book-13.jpg", cap: "红运羊年系列 · 高密刷毛特写" },
+  { src: "assets/book-14.jpg", cap: "红运羊年系列 · 羊年礼盒" },
+  { src: "assets/book-15.jpg", cap: "红运羊年系列 · 喜气羊羊礼盒" },
+  { src: "assets/book-16.jpg", cap: "尖峰中硬毛系列 · 尖峰弧形刷头" },
+  { src: "assets/book-17.jpg", cap: "尖峰中硬毛系列 · 防滑刷柄四支装" },
+  { src: "assets/book-18.jpg", cap: "尖峰中硬毛系列 · 峰型中硬毛四支装" },
+  { src: "assets/book-19.jpg", cap: "尖峰中硬毛系列 · 尖峰硬毛加密植毛" },
+  { src: "assets/book-20.jpg", cap: "尖峰中硬毛系列 · 尖峰凸面刷头" },
+  { src: "assets/book-21.jpg", cap: "手表系列 · 粉色花瓣手表" },
+  { src: "assets/book-22.jpg", cap: "小家电系列 · 轻盈速干吹风机" },
+  { src: "assets/book-23.jpg", cap: "手表系列 · Garmin 运动手表" },
+  { src: "assets/book-24.jpg", cap: "珠宝系列 · 红宝石项链 TREASURE" },
+  { src: "assets/book-25.jpg", cap: "珠宝系列 · 红宝石项链 ÉCLAT" },
+  { src: "assets/book-26.jpg", cap: "珠宝系列 · 红宝石戒指 ALLURE" },
+  { src: "assets/book-27.jpg", cap: "珠宝系列 · 红宝石耳环 LUMIÈRE" }
+];
+
+/* ================= HELPERS ================= */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+var toastTimer = null;
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove("show"); }, 2600); }
+
+/* ================= RENDER ================= */
+function editTools(kind, idx){
+  return '<div class="edit-tools"><button type="button" data-edit="'+kind+':'+idx+'">编辑</button><button type="button" class="danger" data-del="'+kind+':'+idx+'">删除</button></div>';
+}
+function renderProjects(){
+  $("projectGrid").innerHTML = DATA.projects.map(function(p,i){
+    return '<article class="card"><span class="tag">'+esc(p.tag)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p><div class="links">'+(p.link?'<a href="'+esc(p.link)+'" target="_blank" rel="noopener">'+esc(p.linkText||"打开链接")+' ↗</a>':"")+'</div>'+editTools("projects",i)+'</article>';
+  }).join("");
+}
+function renderExperience(){
+  $("expList").innerHTML = DATA.experience.map(function(e,i){
+    return '<div class="tl-item"><div class="tl-dot"></div><div class="tl-body"><h3>'+esc(e.role)+'</h3><div class="org">'+esc(e.org)+'</div><p>'+esc(e.desc)+'</p>'+editTools("experience",i)+'</div></div>';
+  }).join("");
+}
+function renderBody(a){
+  if (!a.images || !a.images.length) return esc(a.body);
+  var paras = String(a.body).split("\n\n");
+  function imgsAfter(k){
+    return a.images.filter(function(im){ return im.after === k; }).map(function(im){
+      if (im.html) return im.html; /* in-page infographic block, redrawn from the author's original figure */
+      return '<img class="art-img'+(im.hero ? " hero" : "")+'" src="'+esc(im.src)+'" alt="'+esc(im.alt)+'" loading="lazy">';
+    }).join("\n");
+  }
+  var out = "";
+  var pre = imgsAfter(-1);
+  if (pre) out += pre + "\n\n";
+  paras.forEach(function(p, i){
+    out += esc(p);
+    var im = imgsAfter(i);
+    if (im) out += "\n\n" + im;
+    if (i < paras.length - 1) out += "\n\n";
+  });
+  return out;
+}
+function renderArticles(){
+  $("articleList").innerHTML = DATA.articles.map(function(a,i){
+    return '<article class="article" id="art-'+i+'"><h3 data-toggle-art="'+i+'">'+esc(a.title)+'</h3><div class="date">'+esc(a.date)+'</div><p class="excerpt">'+esc(a.excerpt)+'</p><div class="body">'+renderBody(a)+'</div><button class="readmore" type="button" data-toggle-art="'+i+'">展开全文 ↓</button>'+editTools("articles",i)+'</article>';
+  }).join("");
+}
+function renderGalleryTools(){
+  $("galleryEditTools").innerHTML = DATA.gallery.map(function(g,i){
+    return '<button type="button" data-edit="gallery:'+i+'">编辑第 '+(i+1)+' 个</button><button type="button" class="danger" data-del="gallery:'+i+'">删第 '+(i+1)+' 个</button>';
+  }).join("");
+}
+function renderContact(){
+  $("wechatText").textContent = DATA.contact.wechat ? ("微信号：" + DATA.contact.wechat + "（点我复制）") : "微信号待填写（管理模式里设置）";
+  $("emailText").textContent = DATA.contact.email ? (DATA.contact.email + "（点我复制）") : "邮箱待填写（管理模式里设置）";
+  var mailto = $("emailMailto");
+  if (mailto) { mailto.href = DATA.contact.email ? ("mailto:" + DATA.contact.email) : "#contact"; }
+  $("wechatInput").value = DATA.contact.wechat || "";
+  $("emailInput").value = DATA.contact.email || "";
+}
+function copyText(text, okMsg, fallbackMsg){
+  function fallback(){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var done = document.execCommand && document.execCommand("copy");
+      document.body.removeChild(ta);
+      toast(done ? okMsg : fallbackMsg);
+    } catch (err) { toast(fallbackMsg); }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }, fallback);
+  } else fallback();
+}
+function renderAll(){ renderProjects(); renderExperience(); renderArticles(); buildRing(); renderGalleryTools(); renderContact(); }
+
+/* ================= BOOK ================= */
+var bookPage = 0; /* 0 = cover closed; 1..n leaves flipped */
+function buildBook(){
+  var book = $("bookEl");
+  /* faces in reading order: cover, one face per photo, end page, back cover.
+     Consecutive face pairs are bound into leaves (front / back). */
+  var faces = [];
+  faces.push('<img src="assets/book-cover.jpg" alt="电商作品图册案例 · LOOKBOOK CASES" style="object-fit:cover">');
+  BOOK_PAGES.forEach(function(p){
+    faces.push('<img src="'+p.src+'" alt="'+esc(p.cap)+'"><div class="cap">'+esc(p.cap)+'</div>');
+  });
+  faces.push('<div class="cover-face" style="background:linear-gradient(150deg,#ffd6e7,#ff8fb8)"><div class="big" style="color:#e8437f">未完待续</div><div class="small" style="color:#8a5a6e">新作品会继续装订进来 ♡</div></div>');
+  faces.push('<div class="cover-face"><div class="big">电商图册</div><div class="small">谢谢观看 ♡</div></div>');
+  if (faces.length % 2 === 1) faces.splice(faces.length - 1, 0, '<div class="cover-face" style="background:linear-gradient(150deg,#ffd6e7,#ff8fb8)"><div class="big" style="color:#e8437f">♡</div><div class="small" style="color:#8a5a6e">电商图册 · 谢谢翻阅</div></div>');
+  var leaves = [];
+  for (var i = 0; i + 1 < faces.length; i += 2) leaves.push({ front: faces[i], back: faces[i+1] });
+  leaves.forEach(function(d, idx){
+    var leaf = document.createElement("div");
+    leaf.className = "leaf"; leaf.style.zIndex = String(leaves.length - idx);
+    leaf.innerHTML = '<div class="face front">'+d.front+'</div><div class="face back">'+d.back+'</div>';
+    leaf.addEventListener("click", function(){
+      if (leaf.classList.contains("flipped")) { flipTo(idx); } else { flipTo(idx+1); }
+    });
+    book.appendChild(leaf);
+  });
+  book._leaves = book.querySelectorAll(".leaf");
+  updateBook();
+}
+function flipTo(n){
+  var book = $("bookEl"); if(!book._leaves) return;
+  bookPage = Math.max(0, Math.min(book._leaves.length, n));
+  book._leaves.forEach(function(leaf, i){ leaf.classList.toggle("flipped", i < bookPage); leaf.style.zIndex = i < bookPage ? String(i+1) : String(book._leaves.length - i); });
+  book.classList.toggle("open", bookPage > 0);
+  updateBook();
+}
+function faceName(f){
+  if (f === 0) return "封面";
+  if (f === BOOK_PAGES.length + 3) return "封底";
+  if (f >= BOOK_PAGES.length + 1) return "尾页";
+  if (f === BOOK_PAGES.length + 2) return "封底";
+  return "第 " + f + " 页";
+}
+function updateBook(){
+  var total = $("bookEl")._leaves ? $("bookEl")._leaves.length : 0;
+  var label;
+  if (bookPage === 0) label = "封面";
+  else if (bookPage >= total) label = "封底";
+  else label = faceName(2 * bookPage - 1) + " · " + faceName(2 * bookPage);
+  $("bookInfo").textContent = label;
+  $("bookNext").textContent = bookPage === 0 ? "翻开看看 →" : (bookPage >= total ? "已到封底" : "下一页 →");
+}
+
+/* ================= RING GALLERY ================= */
+var ringAngle = 0, ringVel = 0.25, dragging = false, lastX = 0, dragMoved = 0, ringHover = false, lastOpenAt = 0, lastOpenSrc = "", reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduceMotion) ringVel = 0;
+function buildRing(){
+  var ring = $("ringEl"); ring.innerHTML = "";
+  var n = DATA.gallery.length;
+  var sceneEl = $("ringScene"), emptyEl = $("ringEmpty"), hintEl = $("ringHint");
+  if (!n) { sceneEl.style.display = "none"; hintEl.style.display = "none"; emptyEl.style.display = "flex"; return; }
+  sceneEl.style.display = ""; hintEl.style.display = ""; emptyEl.style.display = "none";
+  var radius = n === 1 ? 0 : (window.innerWidth < 560 ? 155 : 300);
+  DATA.gallery.forEach(function(g, i){
+    var item = document.createElement("div");
+    item.className = "ring-item";
+    item.style.transform = "rotateY(" + (i * 360 / n) + "deg) translateZ(" + radius + "px)";
+    item.setAttribute("data-idx", String(i));
+    item.innerHTML = '<video src="'+esc(g.src)+'" muted loop playsinline autoplay preload="metadata"></video><div class="play">▶</div><div class="cap">'+esc(g.cap)+'</div>';
+    item.addEventListener("click", function(){ if (dragMoved > 10) return; openLightbox(g); });
+    ring.appendChild(item);
+  });
+}
+function ringLoop(){
+  if (!dragging && !ringHover) { ringAngle += ringVel; }
+  $("ringEl").style.transform = "rotateY(" + ringAngle + "deg)";
+  requestAnimationFrame(ringLoop);
+}
+function openLightbox(g){
+  var lb = $("lightbox");
+  var now = Date.now();
+  /* a tap fires both the pointerup handler and a click — open only once */
+  if (lb.classList.contains("show") && lastOpenSrc === g.src && now - lastOpenAt < 600) return;
+  lastOpenAt = now; lastOpenSrc = g.src;
+  $("lightboxImg").style.display = "none";
+  var v = $("lightboxVideo");
+  v.style.display = "block";
+  v.setAttribute("playsinline", "");
+  if (v.getAttribute("src") !== g.src) { v.src = g.src; if (v.load) v.load(); }
+  $("lightboxCap").textContent = g.cap;
+  lb.classList.add("show");
+  var pr = v.play && v.play(); if (pr && pr.catch) pr.catch(function(){});
+}
+/* tapping the dark backdrop closes the enlarged player too */
+$("lightbox").addEventListener("click", function(e){
+  if (e.target === this) { this.classList.remove("show"); $("lightboxVideo").pause(); }
+});
+
+/* ================= RESUME VIEWER =================
+   "查看简历" used to be a target="_blank" link to the PDF. From inside this
+   sandboxed frame the new tab is swallowed and lands on about:blank, so the
+   resume now opens in-page: the PDF's single page rendered as an image. */
+$("viewResumeBtn").addEventListener("click", function(){
+  $("resumeOverlay").classList.add("show");
+  $("resumeOverlay").querySelector(".resume-view").scrollTop = 0;
+});
+$("resumeOverlay").addEventListener("click", function(e){
+  if (e.target === this) this.classList.remove("show");
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape") $("resumeOverlay").classList.remove("show");
+});
+
+/* ================= MANAGER ================= */
+var formCtx = null;
+var FIELD_DEFS = {
+  projects: [ ["title","标题"], ["tag","标签"], ["desc","介绍","ta"], ["link","链接地址"], ["linkText","链接文字"] ],
+  experience: [ ["role","角色 / 岗位"], ["org","单位 / 时间"], ["desc","描述","ta"] ],
+  articles: [ ["title","标题"], ["date","日期"], ["excerpt","摘要","ta"], ["body","正文","ta"] ],
+  gallery: [ ["src","视频地址"], ["cap","说明文字"] ]
+};
+function openForm(kind, idx){
+  formCtx = { kind: kind, idx: idx };
+  var isNew = idx == null;
+  $("formTitle").textContent = (isNew ? "新增" : "编辑") + " · " + ({projects:"项目",experience:"经历",articles:"文章",gallery:"视频"})[kind];
+  var item = isNew ? {} : DATA[kind][idx];
+  $("formFields").innerHTML = FIELD_DEFS[kind].map(function(f){
+    var v = esc(item[f[0]] || "");
+    if (f[2] === "ta") return '<label>'+f[1]+'</label><textarea rows="4" data-field="'+f[0]+'">'+v+'</textarea>';
+    return '<label>'+f[1]+'</label><input data-field="'+f[0]+'" value="'+v+'">';
+  }).join("");
+  $("formOverlay").classList.add("show");
+}
+function saveForm(){
+  if (!formCtx) return;
+  var obj = {};
+  /* keep fields the form does not edit (e.g. an article's images) */
+  if (formCtx.idx != null && DATA[formCtx.kind][formCtx.idx]) {
+    var prev = DATA[formCtx.kind][formCtx.idx];
+    for (var k in prev) obj[k] = prev[k];
+  }
+  document.querySelectorAll("#formFields [data-field]").forEach(function(el){ obj[el.getAttribute("data-field")] = el.value.trim(); });
+  if (formCtx.kind === "gallery") obj.type = "video"; /* this section is video-only */
+  if (formCtx.idx == null) DATA[formCtx.kind].push(obj); else DATA[formCtx.kind][formCtx.idx] = obj;
+  $("formOverlay").classList.remove("show");
+  renderAll(); toast("已更新（记得导出数据保存哦）");
+}
+
+/* ================= EVENTS ================= */
+document.addEventListener("click", function(e){
+  var t;
+  if ((t = e.target.closest("[data-close]"))) { $(t.getAttribute("data-close")).classList.remove("show"); if (t.getAttribute("data-close")==="lightbox") $("lightboxVideo").pause(); return; }
+  if ((t = e.target.closest("[data-add]"))) { openForm(t.getAttribute("data-add"), null); return; }
+  if ((t = e.target.closest("[data-edit]"))) { var p = t.getAttribute("data-edit").split(":"); openForm(p[0], parseInt(p[1],10)); return; }
+  if ((t = e.target.closest("[data-del]"))) { var p2 = t.getAttribute("data-del").split(":"); DATA[p2[0]].splice(parseInt(p2[1],10),1); renderAll(); toast("已删除（记得导出数据保存哦）"); return; }
+  if ((t = e.target.closest("[data-toggle-art]"))) { var art = $("art-" + t.getAttribute("data-toggle-art")); if (art) { art.classList.toggle("expanded"); art.querySelectorAll(".readmore").forEach(function(b){ b.textContent = art.classList.contains("expanded") ? "收起 ↑" : "展开全文 ↓"; }); } return; }
+});
+$("formSave").addEventListener("click", saveForm);
+$("managerBtn").addEventListener("click", function(){
+  document.body.classList.toggle("editing");
+  this.textContent = document.body.classList.contains("editing") ? "✓ 完成管理" : "✎ 管理作品";
+  if (document.body.classList.contains("editing")) toast("管理模式已开：可以新增、编辑、删除作品啦");
+});
+$("saveContact").addEventListener("click", function(){ DATA.contact.wechat = $("wechatInput").value.trim(); DATA.contact.email = $("emailInput").value.trim(); renderContact(); toast("联系方式已更新"); });
+$("wechatCard").addEventListener("click", function(){
+  if (!DATA.contact.wechat) { toast("微信号还没填写：在页面右下角点「管理作品」就能设置"); return; }
+  copyText(DATA.contact.wechat, "微信号已复制，去微信添加好友吧 ♡", "微信号：" + DATA.contact.wechat);
+});
+$("emailCard").addEventListener("click", function(){
+  if (!DATA.contact.email) { toast("邮箱还没填写：在页面右下角点「管理作品」就能设置"); return; }
+  copyText(DATA.contact.email, "邮箱已复制，去邮箱 App 粘贴到收件人就能发 ♡", "邮箱：" + DATA.contact.email + "（长按这行字也能复制）");
+});
+$("exportBtn").addEventListener("click", function(){
+  var blob = new Blob([JSON.stringify(DATA, null, 2)], { type: "application/json" });
+  var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "我的网站作品数据.json"; a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
+  toast("数据已导出，保存好这个 JSON 文件");
+});
+$("importFile").addEventListener("change", function(){
+  var f = this.files[0]; if (!f) return;
+  var r = new FileReader();
+  r.onload = function(){ try { var d = JSON.parse(r.result); if (d.projects && d.articles) { DATA = d; renderAll(); toast("导入成功，作品已恢复"); } else toast("这个文件格式不对哦"); } catch(err){ toast("导入失败：文件不是有效的 JSON"); } };
+  r.readAsText(f); this.value = "";
+});
+$("bookNext").addEventListener("click", function(){ flipTo(bookPage + 1); });
+$("bookPrev").addEventListener("click", function(){ flipTo(bookPage - 1); });
+
+/* ring drag + tap-to-open.
+   Root cause of "tapping a video does nothing": the old handler called
+   scene.setPointerCapture() on every pointerdown. Pointer capture retargets
+   the following click to the scene element, so the ring items' own click
+   handlers never fired. Now a tap is detected on pointerup from the item
+   recorded at pointerdown, and capture is only taken once a real drag
+   (movement beyond the tap threshold) is underway. */
+var scene = $("ringScene");
+var downX = 0, downY = 0, downItem = null, captured = false;
+scene.addEventListener("pointerdown", function(e){
+  dragging = true; captured = false; lastX = e.clientX; dragMoved = 0;
+  downX = e.clientX; downY = e.clientY; downItem = null;
+  var it = (e.target && e.target.closest) ? e.target.closest(".ring-item") : null;
+  if (it) {
+    var gi = parseInt(it.getAttribute("data-idx"), 10);
+    if (!isNaN(gi) && DATA.gallery[gi]) downItem = DATA.gallery[gi];
+  }
+});
+scene.addEventListener("pointermove", function(e){
+  if (!dragging) return;
+  var dx = e.clientX - lastX; lastX = e.clientX; dragMoved += Math.abs(dx); ringAngle += dx * 0.35;
+  if (!captured && dragMoved > 10) { captured = true; try { scene.setPointerCapture(e.pointerId); } catch (err) {} }
+});
+function endRingPointer(e){
+  var wasTap = dragging && downItem && dragMoved <= 10 &&
+    typeof e.clientX === "number" && Math.hypot(e.clientX - downX, e.clientY - downY) <= 14;
+  var item = downItem;
+  dragging = false; downItem = null;
+  if (wasTap) openLightbox(item);
+  setTimeout(function(){ dragMoved = 0; }, 80);
+}
+["pointerup","pointercancel"].forEach(function(ev){ scene.addEventListener(ev, endRingPointer); });
+/* pause the spin while a mouse hovers the ring, so a video is easy to aim at */
+scene.addEventListener("pointerenter", function(e){ if (e.pointerType === "mouse") ringHover = true; });
+scene.addEventListener("pointerleave", function(){ ringHover = false; });
+window.addEventListener("resize", buildRing);
+
+/* ================= ANIMATED BACKGROUND ================= */
+(function(){
+  var cv = $("bgCanvas"), ctx = cv.getContext("2d"), W, H, petals = [];
+  function size(){ W = cv.width = window.innerWidth; H = cv.height = window.innerHeight; }
+  size(); window.addEventListener("resize", size);
+  var COLORS = ["#ffb3cd","#ff8fb8","#ffd6e7","#ffc2d9"];
+  for (var i = 0; i < (reduceMotion ? 0 : 26); i++) {
+    petals.push({ x: Math.random(), y: Math.random(), s: 5 + Math.random() * 9, vy: 0.0004 + Math.random() * 0.0009, sway: Math.random() * Math.PI * 2, ss: 0.004 + Math.random() * 0.01, c: COLORS[i % COLORS.length], heart: Math.random() < 0.35, rot: Math.random() * Math.PI });
+  }
+  function drawHeart(x, y, s, c, rot){
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s / 16, s / 16);
+    ctx.beginPath(); ctx.moveTo(0, 5);
+    ctx.bezierCurveTo(-9, -3, -5, -11, 0, -6);
+    ctx.bezierCurveTo(5, -11, 9, -3, 0, 5);
+    ctx.fillStyle = c; ctx.globalAlpha = 0.55; ctx.fill(); ctx.restore(); ctx.globalAlpha = 1;
+  }
+  function drawPetal(x, y, s, c, rot){
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot);
+    ctx.beginPath(); ctx.ellipse(0, 0, s, s * 0.55, 0, 0, Math.PI * 2);
+    ctx.fillStyle = c; ctx.globalAlpha = 0.5; ctx.fill(); ctx.restore(); ctx.globalAlpha = 1;
+  }
+  function tick(){
+    ctx.clearRect(0, 0, W, H);
+    petals.forEach(function(p){
+      p.y += p.vy; p.sway += p.ss; if (p.y > 1.05) { p.y = -0.05; p.x = Math.random(); }
+      var x = (p.x + Math.sin(p.sway) * 0.012) * W, y = p.y * H;
+      if (p.heart) drawHeart(x, y, p.s, p.c, Math.sin(p.sway) * 0.4); else drawPetal(x, y, p.s, p.c, p.rot + p.sway);
+    });
+    if (!reduceMotion) requestAnimationFrame(tick);
+  }
+  tick();
+})();
+
+/* ================= AVATAR INTERACTION (Live2D-style) ================= */
+(function(){
+  var stage = $("avatarStage"); if (!stage) return;
+  var wrap = $("avatarWrap"), tilt = $("avatarTilt"), face = $("avatarFace"),
+      glow = $("avatarGlow"), frame = $("avatarFrame"), bubble = $("avatarBubble"),
+      bounce = $("avatarBounce"), badge = stage.querySelector(".avatar-badge");
+  var tx = 0, ty = 0, cx = 0, cy = 0; /* gaze target / current, normalized -1..1 */
+  function setTarget(px, py){
+    var r = stage.getBoundingClientRect();
+    tx = Math.max(-1, Math.min(1, (px - (r.left + r.width / 2)) / (window.innerWidth / 2)));
+    ty = Math.max(-1, Math.min(1, (py - (r.top + r.height / 2)) / (window.innerHeight / 2)));
+  }
+  if (!reduceMotion) {
+    window.addEventListener("pointermove", function(e){ setTarget(e.clientX, e.clientY); }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", function(){ tx = 0; ty = 0; });
+    var hero = document.querySelector(".hero");
+    if (hero) hero.addEventListener("touchmove", function(e){ if (e.touches[0]) setTarget(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+    (function loop(){
+      cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06; /* lerp smoothing */
+      tilt.style.transform = "rotateY(" + (cx * 7).toFixed(2) + "deg) rotateX(" + (-cy * 6).toFixed(2) + "deg) translate3d(" + (cx * 6).toFixed(1) + "px," + (cy * 5).toFixed(1) + "px,0)";
+      face.style.transform = "translate3d(" + (cx * 13).toFixed(1) + "px," + (cy * 10).toFixed(1) + "px,0)";
+      glow.style.transform = "translate(" + (cx * -13).toFixed(1) + "px," + (cy * -10).toFixed(1) + "px)";
+      if (badge) badge.style.transform = "rotate(-4deg) translate3d(" + (cx * 10).toFixed(1) + "px," + (cy * 8).toFixed(1) + "px,0)";
+      requestAnimationFrame(loop);
+    })();
+    /* scroll parallax: the portrait drifts a little slower than the page */
+    window.addEventListener("scroll", function(){
+      var y = window.scrollY || 0;
+      wrap.style.transform = y < 900 ? ("translateY(" + (y * 0.06).toFixed(1) + "px)") : "";
+    }, { passive: true });
+    /* idle blinking, sometimes twice in a row */
+    (function blink(){
+      setTimeout(function(){
+        frame.classList.add("blinking");
+        setTimeout(function(){
+          frame.classList.remove("blinking");
+          if (Math.random() < 0.22) setTimeout(function(){
+            frame.classList.add("blinking");
+            setTimeout(function(){ frame.classList.remove("blinking"); }, 130);
+          }, 280);
+        }, 140);
+        blink();
+      }, 2400 + Math.random() * 3000);
+    })();
+  }
+  /* poke: she bounces, blushes and floats little hearts with a speech bubble */
+  var lines = ["你好呀，我是佳莹 ♡", "别戳啦，痒痒的～", "往下滑，有我的项目作品哦", "今天也要元气满满 ✿", "想合作？去联系区找我吧"];
+  var li = 0, bubbleTimer = null, blushTimer = null;
+  function poke(){
+    bubble.textContent = lines[li % lines.length]; li++;
+    bubble.classList.add("show");
+    clearTimeout(bubbleTimer); bubbleTimer = setTimeout(function(){ bubble.classList.remove("show"); }, 2100);
+    frame.classList.add("blushing");
+    clearTimeout(blushTimer); blushTimer = setTimeout(function(){ frame.classList.remove("blushing"); }, 1500);
+    if (reduceMotion) return;
+    bounce.classList.remove("poke"); void bounce.offsetWidth; bounce.classList.add("poke");
+    for (var i = 0; i < 5; i++) {
+      var h = document.createElement("span");
+      h.className = "poke-heart"; h.textContent = "♥"; h.setAttribute("aria-hidden", "true");
+      h.style.left = (18 + Math.random() * 64) + "%";
+      h.style.top = (4 + Math.random() * 22) + "%";
+      h.style.fontSize = (0.8 + Math.random() * 0.6) + "rem";
+      h.style.setProperty("--hx", ((Math.random() * 56) - 28) + "px");
+      h.style.setProperty("--hr", ((Math.random() * 36) - 18) + "deg");
+      stage.appendChild(h);
+      (function(el){ setTimeout(function(){ el.remove(); }, 1250); })(h);
+    }
+  }
+  frame.addEventListener("click", poke);
+  frame.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); poke(); } });
+})();
+
+/* ================= CURSOR FX · MAGNETIC · TILT · REVEAL ================= */
+(function(){
+  document.documentElement.classList.add("fx-on");
+  var finePointer = window.matchMedia("(pointer: fine)").matches;
+
+  /* ---- scroll reveal ---- */
+  var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } });
+  }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" }) : null;
+  function observeReveals(){
+    document.querySelectorAll(".reveal:not(.rv-seen)").forEach(function(el){
+      el.classList.add("rv-seen");
+      if (io) io.observe(el); else el.classList.add("in");
+    });
+  }
+  document.querySelectorAll("main section, .hero").forEach(function(el){ el.classList.add("reveal"); });
+  var _renderAll = renderAll;
+  renderAll = function(){
+    _renderAll();
+    document.querySelectorAll("#projectGrid .card, #articleList .article, #expList .tl-item").forEach(function(el, i){
+      el.classList.add("reveal");
+      el.style.transitionDelay = ((i % 3) * 70) + "ms";
+    });
+    observeReveals();
+  };
+  observeReveals();
+
+  if (reduceMotion) return;
+
+  /* ---- ring cursor: spring-lagged ring around the native pointer, like the reference video ---- */
+  if (finePointer) {
+    var ringEl = $("cursorRing");
+    if (ringEl) {
+      document.body.classList.add("cursor-on");
+      var mx = -100, my = -100, rx2 = -100, ry2 = -100, ringScale = 1, ringTarget = 1, pressing = false, lastEcho = 0;
+      window.addEventListener("pointermove", function(e){
+        mx = e.clientX; my = e.clientY;
+        var t = (e.target && e.target.closest) ? e.target.closest("a,button,[role='button'],summary,input,textarea,select,label,.card,.leaf,.ring-item,.article h3") : null;
+        ringTarget = t ? 1.65 : 1;
+        var now = performance.now();
+        if (now - lastEcho > 70 && Math.hypot(mx - rx2, my - ry2) > 34) {
+          lastEcho = now;
+          var echo = document.createElement("div");
+          echo.className = "cursor-echo"; echo.setAttribute("aria-hidden", "true");
+          echo.style.left = mx + "px"; echo.style.top = my + "px";
+          document.body.appendChild(echo);
+          (function(el){ setTimeout(function(){ el.remove(); }, 600); })(echo);
+        }
+      }, { passive: true });
+      window.addEventListener("pointerdown", function(){ pressing = true; });
+      window.addEventListener("pointerup", function(){ pressing = false; });
+      document.documentElement.addEventListener("mouseleave", function(){ document.body.classList.remove("cursor-on"); });
+      document.documentElement.addEventListener("mouseenter", function(){ document.body.classList.add("cursor-on"); });
+      (function ringLoop2(){
+        rx2 += (mx - rx2) * 0.16; ry2 += (my - ry2) * 0.16; /* spring lag */
+        var goal = pressing ? 0.78 : ringTarget;
+        ringScale += (goal - ringScale) * 0.2;
+        var stretch = Math.min(0.16, Math.hypot(mx - rx2, my - ry2) / 900);
+        ringEl.style.transform = "translate(" + rx2.toFixed(1) + "px," + ry2.toFixed(1) + "px) scale(" + (ringScale + stretch).toFixed(3) + "," + Math.max(0.7, ringScale - stretch * 0.6).toFixed(3) + ")";
+        requestAnimationFrame(ringLoop2);
+      })();
+    }
+  }
+
+  /* ---- magnetic buttons ---- */
+  if (finePointer) {
+    document.querySelectorAll(".btn, nav a, #managerBtn, .contact-card").forEach(function(el){
+      el.addEventListener("pointermove", function(e){
+        var r = el.getBoundingClientRect();
+        var dx = (e.clientX - (r.left + r.width / 2)) * 0.18;
+        var dy = (e.clientY - (r.top + r.height / 2)) * 0.3;
+        dx = Math.max(-12, Math.min(12, dx)); dy = Math.max(-9, Math.min(9, dy));
+        el.style.transform = "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px)";
+      });
+      el.addEventListener("pointerleave", function(){ el.style.transform = ""; });
+    });
+  }
+
+  /* ---- project card 3D tilt (delegated, survives re-render) ---- */
+  if (finePointer) {
+    var tiltCard = null;
+    document.addEventListener("pointermove", function(e){
+      var card = (e.target && e.target.closest) ? e.target.closest("#projectGrid .card") : null;
+      if (tiltCard && tiltCard !== card) { tiltCard.style.transform = ""; tiltCard = null; }
+      if (!card) return;
+      tiltCard = card;
+      var r = card.getBoundingClientRect();
+      var rx = ((e.clientY - r.top) / r.height - 0.5) * -6;
+      var ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
+      card.style.transform = "perspective(720px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) translateY(-4px)";
+    }, { passive: true });
+  }
+
+  /* ---- cursor trail + click burst ---- */
+  var fx = $("fxCanvas"); if (!fx) return;
+  var fc = fx.getContext("2d"), FW = 0, FH = 0, parts = [], lastSpawn = null, fxRunning = false;
+  function fxSize(){ FW = fx.width = window.innerWidth; FH = fx.height = window.innerHeight; }
+  fxSize(); window.addEventListener("resize", fxSize);
+  var FCOLORS = ["#ff6b9d", "#ff8fb8", "#ffb3cd", "#ff5c8a", "#f5a623"];
+  var FTYPES = ["dot", "petal", "heart", "spark", "dot"];
+  function spawn(x, y, burst){
+    var n = burst ? 12 : 1;
+    for (var i = 0; i < n; i++) {
+      if (parts.length > 90) parts.shift();
+      var a = Math.random() * Math.PI * 2, sp = 1 + Math.random() * 3.4;
+      parts.push({
+        x: x, y: y,
+        vx: burst ? Math.cos(a) * sp : (Math.random() - 0.5) * 0.5,
+        vy: burst ? Math.sin(a) * sp - 1.1 : (0.35 + Math.random() * 0.7),
+        g: burst ? 0.055 : 0.008,
+        life: 1, decay: burst ? (0.011 + Math.random() * 0.01) : (0.015 + Math.random() * 0.012),
+        s: 3.5 + Math.random() * 5.5, rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.14, sway: Math.random() * Math.PI * 2,
+        type: FTYPES[Math.floor(Math.random() * FTYPES.length)],
+        c: FCOLORS[Math.floor(Math.random() * FCOLORS.length)]
+      });
+    }
+    if (!fxRunning) { fxRunning = true; requestAnimationFrame(fxTick); }
+  }
+  window.addEventListener("pointermove", function(e){
+    if (lastSpawn && Math.hypot(e.clientX - lastSpawn.x, e.clientY - lastSpawn.y) < 16) return;
+    lastSpawn = { x: e.clientX, y: e.clientY };
+    spawn(e.clientX, e.clientY, false);
+  }, { passive: true });
+  window.addEventListener("pointerdown", function(e){ spawn(e.clientX, e.clientY, true); });
+  function drawPart(p){
+    fc.save(); fc.translate(p.x, p.y); fc.rotate(p.rot); fc.globalAlpha = Math.max(0, p.life) * 0.85; fc.fillStyle = p.c; fc.shadowColor = p.c; fc.shadowBlur = 9;
+    if (p.type === "dot") {
+      fc.beginPath(); fc.arc(0, 0, p.s * 0.42, 0, Math.PI * 2); fc.fill();
+    } else if (p.type === "heart") {
+      var s = p.s / 8;
+      fc.scale(s, s); fc.beginPath(); fc.moveTo(0, 3.4);
+      fc.bezierCurveTo(-6, -2.4, -3.4, -7.4, 0, -4);
+      fc.bezierCurveTo(3.4, -7.4, 6, -2.4, 0, 3.4); fc.fill();
+    } else if (p.type === "spark") {
+      var q = p.s;
+      fc.beginPath(); fc.moveTo(0, -q);
+      fc.quadraticCurveTo(q * 0.16, -q * 0.16, q, 0);
+      fc.quadraticCurveTo(q * 0.16, q * 0.16, 0, q);
+      fc.quadraticCurveTo(-q * 0.16, q * 0.16, -q, 0);
+      fc.quadraticCurveTo(-q * 0.16, -q * 0.16, 0, -q); fc.fill();
+    } else {
+      fc.beginPath(); fc.ellipse(0, 0, p.s, p.s * 0.55, 0, 0, Math.PI * 2); fc.fill();
+    }
+    fc.restore();
+  }
+  function fxTick(){
+    fc.clearRect(0, 0, FW, FH);
+    parts = parts.filter(function(p){ return p.life > 0; });
+    parts.forEach(function(p){
+      p.vy += p.g; p.x += p.vx + Math.sin(p.sway) * 0.35; p.y += p.vy;
+      p.rot += p.vr; p.sway += 0.05; p.life -= p.decay;
+      drawPart(p);
+    });
+    if (parts.length) requestAnimationFrame(fxTick);
+    else { fxRunning = false; fc.clearRect(0, 0, FW, FH); }
+  }
+})();
+
+/* ================= INIT ================= */
+buildBook();
+renderAll();
+requestAnimationFrame(ringLoop);
+</script>
+</body>
+</html>
