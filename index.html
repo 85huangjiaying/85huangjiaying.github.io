@@ -578,11 +578,28 @@ var CASE_XIEZHENJIAN = '<h3 class="cv-name">写真间 · AI 写真与职业照</
 + '<h4>技术</h4><p>Next.js + Postgres，部署 Railway；生图火山方舟 Seedream。代码由 AI 实现，产品判断和取舍由我提出。</p>'
 + '<h4>能体现的能力</h4><p>定义产品边界 ｜ 设计付费与额度链路 ｜ 用真实成本算定价 ｜ 根据反馈快速迭代</p>'
 + '<h4>我学到的</h4><p>做产品最难的不是把功能做出来，而是决定先做什么、不做什么。先验证付费再做支付、失败自动退额度，这些取舍定下来，产品才立得住。</p>';
+/* 沙盘心世界案例介绍全文（作者确认版原文，与写真间共用同一个粉色案例弹窗） */
+var CASE_SHAPAN = '<h3 class="cv-name">沙盘心世界 · 互动心理沙盘</h3>'
++ '<p class="cv-tagline">一个可以亲手摆的心理沙盘，摆完生成一份属于你的内心画像报告。</p>'
++ '<p class="cv-meta">我的角色：提出需求、内容与取舍 ｜ 代码实现：AI 编程工具 ｜ 规模/流程：227 件沙具 · 6 种天气 · 6 种地形 ｜ 状态：已上线</p>'
++ '<h4>起因</h4><p>心理测试大多是答题，答完给一个标签，无聊，也不可信。我想换个方式：让人亲手摆一个沙盘，选天气、塑地形、放沙具，摆的过程本身就是表达，最后生成一份解读报告。</p>'
++ '<h4>使用场景</h4><p>打开网页就能玩：选天气，刷地形，从底部抽屉里拖沙具到沙盘上，移动、缩放、旋转、复制、删除都可以。摆完点生成，得到六个维度的内心画像报告，可以发给朋友一起玩。</p>'
++ '<h4>关键决策</h4>'
++ '<div class="case-decision"><span class="dnum">01</span><p><span class="dtag">我提出</span>先定内容再做页面。六种人格、六个报告维度、227 件沙具的权重规则，先写成内容方案确认了，才开始做交互。</p></div>'
++ '<div class="case-decision"><span class="dnum">02</span><p><span class="dtag">我提出</span>诚实标注。这是自我探索和娱乐，不是心理诊断；匹配度是偏好接近程度，不是科学测量。报告里保留免责说明和心理援助热线。</p></div>'
++ '<div class="case-decision"><span class="dnum">03</span><p><span class="dtag">共同</span>单文件网页，零外部依赖。发一个链接或一个文件，手机浏览器直接打开，不用注册，不用下载 App。</p></div>'
++ '<div class="case-decision"><span class="dnum">04</span><p><span class="dtag">我提出</span>玩的时候不弹联想提示。提示会打断沉浸感，联想文字只留在最后的报告里。</p></div>'
++ '<h4>迭代过程</h4><p>12-08 底部抽屉选沙具、拖放摆放上线，修复抽屉遮挡沙盘导致放不下的问题。</p><p>12-09 单件沙具四钮操作（复制、删除、缩放、旋转）上线；去掉游玩时的联想提示条。</p>'
++ '<h4>结果</h4><p>227 件沙具、9 大分类，六个维度加权评分，报告分免费摘要和完整版。已上线 GitHub Pages，链接可以直接发微信给朋友玩。</p>'
++ '<h4>还在路上</h4><p>沙盘心世界不会一次做完就放在那里，它会跟着真实玩家的反馈，一版一版长大。</p>'
++ '<h4>技术</h4><p>单个 HTML 文件，Canvas 绘制等距视角沙盘，数据存在浏览器本地。代码由 AI 实现，内容规则和取舍由我提出。</p>'
++ '<h4>能体现的能力</h4><p>把抽象想法落成内容规则 ｜ 设计沉浸式交互 ｜ 诚实标注产品边界 ｜ 根据反馈快速迭代</p>'
++ '<h4>我学到的</h4><p>做产品最难的不是把功能做出来，而是决定先做什么、不做什么。先定内容再做页面、玩时不打扰用户，这些取舍定下来，产品才立得住。</p>';
 var DATA = {
   contact: { wechat: "BJYX4288", email: "2366140362@qq.com" },
   projects: [
-    { title: "写真间 · AI 写真与职业照", tag: "AI 产品 · 已上线", desc: "一张自拍，生成整套写真和职业照。", link: "https://ai-portrait-saas-production.up.railway.app", linkText: "打开写真间", caseStudy: true },
-    { title: "沙盘心世界", tag: "互动网页 · 心理测评", desc: "一个可以亲手摆的心理沙盘：选天气、塑地形，从 227 件沙具里摆下此刻的心意，最后生成一份专属的内心画像报告。已经升级成 3D 立体版，带雨声、风声、鸟鸣和背景音乐。", link: "https://85huangjiaying.github.io/sha-pan-xin-shi-jie/", linkText: "打开网页玩一玩" },
+    { title: "写真间 · AI 写真与职业照", tag: "AI 产品 · 已上线", desc: "一张自拍，生成整套写真和职业照。写真 5 种风格一次生成 4 张，职业照 11 种风格一次 3 张，锁死脸型五官，只换服装、背景与光。一套约 45 秒，单张成本约 0.13 元；账号、额度、兑换码与后台已打通，生成失败自动退额度。", link: "https://ai-portrait-saas-production.up.railway.app", linkText: "打开写真间", caseStudy: true },
+    { title: "沙盘心世界", tag: "互动网页 · 心理测评", desc: "一个可以亲手摆的心理沙盘：选天气、塑地形，从 227 件沙具里摆下此刻的心意，最后生成一份专属的内心画像报告。已经升级成 3D 立体版，带雨声、风声、鸟鸣和背景音乐。", link: "https://85huangjiaying.github.io/sha-pan-xin-shi-jie/", linkText: "打开网页玩一玩", caseStudy: "shapan" },
     { title: "Keynote PPT Skill", tag: "AI Skill · 设计", desc: "把发布会级 PPT 的设计方法沉淀成可复用的 AI Skill：5 个发布会模板、54 页实测渲染通过，配套测试 81 项全过，已开源。", link: "https://github.com/85huangjiaying/keynote-ppt", linkText: "GitHub 仓库" },
     { title: "口播 B-roll 选片 Skill", tag: "AI Skill · 视频", desc: "读逐字稿、规划画面节拍、去真实素材库搜片并逐一核验，再按时间码对齐，输出可编辑的选片板和剪辑清单，让口播视频配画面不再靠感觉。", link: "https://github.com/85huangjiaying/talking-head-broll", linkText: "GitHub 仓库" },
     { title: "硬核 MG 动画 Skill", tag: "AI Skill · 动画", desc: "把一句文案识别成语义信号，组合方法栈，生成 MiniMax H3 能直接执行的 4–15 秒 MG 动画导演方案；第一个真实方案自评 89 分、验证一次通过。", link: "https://github.com/85huangjiaying/hardcore-mg-skill", linkText: "GitHub 仓库" },
@@ -663,7 +680,7 @@ function editTools(kind, idx){
 }
 function renderProjects(){
   $("projectGrid").innerHTML = DATA.projects.map(function(p,i){
-    return '<article class="card"><span class="tag">'+esc(p.tag)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p><div class="links">'+(p.caseStudy?'<button type="button" data-case-open>查看案例介绍</button>':"")+(p.link?'<a href="'+esc(p.link)+'" target="_blank" rel="noopener">'+esc(p.linkText||"打开链接")+' ↗</a>':"")+'</div>'+editTools("projects",i)+'</article>';
+    return '<article class="card"><span class="tag">'+esc(p.tag)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p><div class="links">'+(p.caseStudy?'<button type="button" data-case-open="'+(p.caseStudy === true ? "xiezhenjian" : p.caseStudy)+'">查看案例介绍</button>':"")+(p.link?'<a href="'+esc(p.link)+'" target="_blank" rel="noopener">'+esc(p.linkText||"打开链接")+' ↗</a>':"")+'</div>'+editTools("projects",i)+'</article>';
   }).join("");
 }
 function renderExperience(){
@@ -889,7 +906,7 @@ document.addEventListener("click", function(e){
   if ((t = e.target.closest("[data-add]"))) { openForm(t.getAttribute("data-add"), null); return; }
   if ((t = e.target.closest("[data-edit]"))) { var p = t.getAttribute("data-edit").split(":"); openForm(p[0], parseInt(p[1],10)); return; }
   if ((t = e.target.closest("[data-del]"))) { var p2 = t.getAttribute("data-del").split(":"); DATA[p2[0]].splice(parseInt(p2[1],10),1); renderAll(); toast("已删除（记得导出数据保存哦）"); return; }
-  if ((t = e.target.closest("[data-case-open]"))) { $("caseOverlay").classList.add("show"); $("caseOverlay").querySelector(".case-view").scrollTop = 0; return; }
+  if ((t = e.target.closest("[data-case-open]"))) { var isShapan = t.getAttribute("data-case-open") === "shapan"; $("caseBody").innerHTML = isShapan ? CASE_SHAPAN : CASE_XIEZHENJIAN; $("caseOverlay").querySelector(".cv-title").textContent = isShapan ? "案例介绍 · 沙盘心世界" : "案例介绍 · 写真间"; $("caseOverlay").setAttribute("aria-label", isShapan ? "沙盘心世界案例介绍" : "写真间案例介绍"); $("caseOverlay").classList.add("show"); $("caseOverlay").querySelector(".case-view").scrollTop = 0; return; }
   if ((t = e.target.closest("[data-toggle-art]"))) { var art = $("art-" + t.getAttribute("data-toggle-art")); if (art) { art.classList.toggle("expanded"); art.querySelectorAll(".readmore").forEach(function(b){ b.textContent = art.classList.contains("expanded") ? "收起 ↑" : "展开全文 ↓"; }); } return; }
 });
 $("formSave").addEventListener("click", saveForm);
