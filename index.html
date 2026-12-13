@@ -116,6 +116,24 @@ section{margin-top:64px;scroll-margin-top:90px}
 .resume-view .rv-foot{margin-top:12px;text-align:center}
 @media(max-width:560px){.resume-view{padding:10px}.resume-view .rv-head{top:-10px;margin-top:-10px}}
 
+/* ---------- case study viewer (写真间) ---------- */
+.case-view{position:relative;background:var(--card);border-radius:20px;width:min(94vw,760px);max-height:92vh;max-height:92dvh;overflow-y:auto;overflow-x:hidden;padding:14px 26px 26px;box-shadow:var(--shadow);-webkit-overflow-scrolling:touch;line-height:1.9;font-size:.95rem}
+.case-view .cv-head{position:sticky;top:-14px;z-index:2;display:flex;align-items:center;gap:10px;background:var(--card);padding:12px 4px 10px;margin:-14px -2px 6px;border-bottom:1.5px solid var(--line)}
+.case-view .cv-head .cv-title{font-weight:900;color:var(--pink-deep);font-size:1rem;flex:1}
+.case-view .cv-head .close-x{position:static;flex:0 0 auto}
+.case-view h3.cv-name{font-size:1.5rem;line-height:1.4;margin-top:10px}
+.case-view .cv-tagline{color:var(--pink-deep);font-weight:700;font-size:1.02rem;margin:6px 0 4px}
+.case-view .cv-meta{color:var(--ink-soft);font-size:.85rem;line-height:1.8;border-bottom:1.5px dashed var(--line);padding-bottom:14px;margin-bottom:4px}
+.case-view h4{color:var(--pink-deep);font-size:1.08rem;margin:22px 0 8px}
+.case-view p{margin:0 0 6px}
+.case-decision{display:flex;gap:12px;background:var(--pink-pale);border:1.5px solid var(--line);border-radius:14px;padding:13px 16px;margin-top:10px;align-items:flex-start}
+.case-decision .dnum{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:linear-gradient(120deg,var(--pink),var(--pink-deep));color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:.9rem;margin-top:2px}
+.case-decision .dtag{display:inline-block;background:var(--pink-soft);color:var(--pink-deep);font-size:.74rem;font-weight:700;padding:2px 10px;border-radius:999px;margin-right:8px;vertical-align:2px}
+.case-decision p{margin:0;line-height:1.8}
+.card .links button{font:inherit;font-weight:700;font-size:.88rem;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:var(--pink-deep);color:#fff;border:1.5px solid var(--pink-deep);cursor:pointer;min-height:36px}
+.card .links button:hover{background:var(--pink)}
+@media(max-width:560px){.case-view{padding:10px 18px 20px}.case-view .cv-head{top:-10px;margin-top:-10px}}
+
 /* ---------- cards ---------- */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
 .card{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;position:relative;transition:transform .2s ease}
@@ -494,6 +512,17 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;margin-top:70px;
   </div>
 </div>
 
+<!-- case study viewer: 写真间案例介绍全文 -->
+<div class="overlay" id="caseOverlay" role="dialog" aria-modal="true" aria-label="写真间案例介绍">
+  <div class="case-view">
+    <div class="cv-head">
+      <span class="cv-title">案例介绍 · 写真间</span>
+      <button class="close-x" data-close="caseOverlay" aria-label="关闭案例介绍" type="button">✕</button>
+    </div>
+    <div id="caseBody"></div>
+  </div>
+</div>
+
 <!-- edit form -->
 <div class="overlay" id="formOverlay" role="dialog" aria-modal="true">
   <div class="modal">
@@ -532,9 +561,27 @@ var IG_CYCLE = '<figure class="ig"><div class="ig-title">经验复利</div><div 
 var IG_MCKINSEY = '<figure class="ig"><div class="ig-title">所有人都在用，但没几个人赚到钱</div><div class="ig-vs"><div class="ig-team ta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 13v3"/><path d="M12 9v7"/><path d="M17 5v11"/></svg><div class="ig-tname">88%</div><div class="ig-tview">企业在用 AI</div><p class="ig-tdo">至少一个职能里常态化使用 AI</p><div class="ig-tnum">工具普及了</div></div><div class="ig-badge">VS</div><div class="ig-team tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg><div class="ig-tname">6%</div><div class="ig-tview">AI 高绩效企业</div><p class="ig-tdo">重塑工作流，说得清 AI 对利润的贡献</p><div class="ig-tnum">价值没有跟上</div></div></div><div class="ig-cnote">数据来源：麦肯锡《2025 年 AI 应用现状调研》</div></figure>';
 var IG_DELIVERY = '<figure class="ig"><div class="ig-title">生成和交付之间，隔着一整套工作流</div><div class="ig-vs"><div class="ig-team ta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg><div class="ig-tname">生成</div><div class="ig-tview">把东西做出来</div><p class="ig-tdo">出一张图、一段文案，到此为止</p><div class="ig-tnum">便宜、稳定、谁都接得上</div></div><div class="ig-badge">VS</div><div class="ig-team tb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><div class="ig-tname">交付</div><div class="ig-tview">把东西送到手</div><p class="ig-tdo">按规格、按节奏送进详情页；过审、转化、能复用</p><div class="ig-tnum">选什么 · 验什么 · 谁拍板 · 错了怎么退回</div></div></div></figure>';
 var IG_THREE = '<figure class="ig"><div class="ig-title">下半场，普通人该练什么</div><div class="ig-step"><span class="ig-snum">1</span><span class="ig-stxt">定义问题：目标、边界、好坏标准说清楚——模型越便宜，提问和验收越值钱</span></div><div class="ig-sarrow">↓</div><div class="ig-step"><span class="ig-snum">2</span><span class="ig-stxt">把经验做成资产：拆成字段、写成规范、做成 Skill，你的 40 分只属于你</span></div><div class="ig-sarrow">↓</div><div class="ig-step"><span class="ig-snum">3</span><span class="ig-stxt">死磕最后一公里：把东西真正送到用户手里、并且收到钱</span></div></figure>';
+/* 写真间案例介绍全文（作者确认版原文，点项目卡片上的按钮在弹窗里打开） */
+var CASE_XIEZHENJIAN = '<h3 class="cv-name">写真间 · AI 写真与职业照</h3>'
++ '<p class="cv-tagline">一张自拍，生成整套写真和职业照。</p>'
++ '<p class="cv-meta">我的角色：提出需求、方向与取舍 ｜ 代码实现：AI 编程工具 ｜ 规模/流程：5 种写真风格 · 11 种职业照风格 ｜ 状态：已上线</p>'
++ '<h4>起因</h4><p>写真和职业照是刚需，但影楼一套几百上千，还要约档期、化妆、等修图，周期以天算。通用 AI 生图便宜，却有个硬伤：生成的人不像本人，好看，但不能用。我想做一个普通人上传自拍就能出整套照片的工具。</p>'
++ '<h4>使用场景</h4><p>用户上传一张自拍，选风格，生成整套照片，下载交付。注册送 3 套，用完兑换码充值，全程不用人工介入。</p>'
++ '<h4>关键决策</h4>'
++ '<div class="case-decision"><span class="dnum">01</span><p><span class="dtag">我提出</span>先自己用、再卖给客户。第一版不做复杂支付，用兑换码充值：客户微信付款，我后台发码，先验证有没有人愿意付钱。</p></div>'
++ '<div class="case-decision"><span class="dnum">02</span><p><span class="dtag">我提出</span>职业照和写真分开做。职业照锁死脸型五官，只换服装、背景和光；写真放开造型和场景。两种需求，两种标准。</p></div>'
++ '<div class="case-decision"><span class="dnum">03</span><p><span class="dtag">共同</span>生图接火山 Seedream，单张成本约 0.13 元；图片经服务端转存，解决国内网络打不开生成图的问题。</p></div>'
++ '<div class="case-decision"><span class="dnum">04</span><p><span class="dtag">我提出</span>生成失败自动退额度。用户付了钱没拿到图，额度必须回来，这条不能省。</p></div>'
++ '<h4>迭代过程</h4><p>12-12 拿到源码跑通，接入 Seedream 真生成，4 张约 45 秒。</p><p>12-13 上线 Railway，账号、额度、兑换码、后台打通；职业照图片改服务端转图。</p>'
++ '<h4>结果</h4><p>一套约 45 秒，单张约 0.13 元。写真 5 种风格一次 4 张，职业照 11 种风格一次 3 张。定价 9.9 元 5 套、19.9 元月度、128 元年度。</p>'
++ '<h4>还在路上</h4><p>写真间不会一次做完就放在那里，它会跟着真实用户的反馈，一版一版长大。</p>'
++ '<h4>技术</h4><p>Next.js + Postgres，部署 Railway；生图火山方舟 Seedream。代码由 AI 实现，产品判断和取舍由我提出。</p>'
++ '<h4>能体现的能力</h4><p>定义产品边界 ｜ 设计付费与额度链路 ｜ 用真实成本算定价 ｜ 根据反馈快速迭代</p>'
++ '<h4>我学到的</h4><p>做产品最难的不是把功能做出来，而是决定先做什么、不做什么。先验证付费再做支付、失败自动退额度，这些取舍定下来，产品才立得住。</p>';
 var DATA = {
   contact: { wechat: "BJYX4288", email: "2366140362@qq.com" },
   projects: [
+    { title: "写真间 · AI 写真与职业照", tag: "AI 产品 · 已上线", desc: "一张自拍，生成整套写真和职业照。", link: "https://ai-portrait-saas-production.up.railway.app", linkText: "打开写真间", caseStudy: true },
     { title: "沙盘心世界", tag: "互动网页 · 心理测评", desc: "一个可以亲手摆的心理沙盘：选天气、塑地形，从 227 件沙具里摆下此刻的心意，最后生成一份专属的内心画像报告。已经升级成 3D 立体版，带雨声、风声、鸟鸣和背景音乐。", link: "https://85huangjiaying.github.io/sha-pan-xin-shi-jie/", linkText: "打开网页玩一玩" },
     { title: "Keynote PPT Skill", tag: "AI Skill · 设计", desc: "把发布会级 PPT 的设计方法沉淀成可复用的 AI Skill：5 个发布会模板、54 页实测渲染通过，配套测试 81 项全过，已开源。", link: "https://github.com/85huangjiaying/keynote-ppt", linkText: "GitHub 仓库" },
     { title: "口播 B-roll 选片 Skill", tag: "AI Skill · 视频", desc: "读逐字稿、规划画面节拍、去真实素材库搜片并逐一核验，再按时间码对齐，输出可编辑的选片板和剪辑清单，让口播视频配画面不再靠感觉。", link: "https://github.com/85huangjiaying/talking-head-broll", linkText: "GitHub 仓库" },
@@ -616,7 +663,7 @@ function editTools(kind, idx){
 }
 function renderProjects(){
   $("projectGrid").innerHTML = DATA.projects.map(function(p,i){
-    return '<article class="card"><span class="tag">'+esc(p.tag)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p><div class="links">'+(p.link?'<a href="'+esc(p.link)+'" target="_blank" rel="noopener">'+esc(p.linkText||"打开链接")+' ↗</a>':"")+'</div>'+editTools("projects",i)+'</article>';
+    return '<article class="card"><span class="tag">'+esc(p.tag)+'</span><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p><div class="links">'+(p.caseStudy?'<button type="button" data-case-open>查看案例介绍</button>':"")+(p.link?'<a href="'+esc(p.link)+'" target="_blank" rel="noopener">'+esc(p.linkText||"打开链接")+' ↗</a>':"")+'</div>'+editTools("projects",i)+'</article>';
   }).join("");
 }
 function renderExperience(){
@@ -791,6 +838,15 @@ document.addEventListener("keydown", function(e){
   if (e.key === "Escape") $("resumeOverlay").classList.remove("show");
 });
 
+/* ================= CASE STUDY VIEWER ================= */
+$("caseBody").innerHTML = CASE_XIEZHENJIAN;
+$("caseOverlay").addEventListener("click", function(e){
+  if (e.target === this) this.classList.remove("show");
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape") $("caseOverlay").classList.remove("show");
+});
+
 /* ================= MANAGER ================= */
 var formCtx = null;
 var FIELD_DEFS = {
@@ -833,6 +889,7 @@ document.addEventListener("click", function(e){
   if ((t = e.target.closest("[data-add]"))) { openForm(t.getAttribute("data-add"), null); return; }
   if ((t = e.target.closest("[data-edit]"))) { var p = t.getAttribute("data-edit").split(":"); openForm(p[0], parseInt(p[1],10)); return; }
   if ((t = e.target.closest("[data-del]"))) { var p2 = t.getAttribute("data-del").split(":"); DATA[p2[0]].splice(parseInt(p2[1],10),1); renderAll(); toast("已删除（记得导出数据保存哦）"); return; }
+  if ((t = e.target.closest("[data-case-open]"))) { $("caseOverlay").classList.add("show"); $("caseOverlay").querySelector(".case-view").scrollTop = 0; return; }
   if ((t = e.target.closest("[data-toggle-art]"))) { var art = $("art-" + t.getAttribute("data-toggle-art")); if (art) { art.classList.toggle("expanded"); art.querySelectorAll(".readmore").forEach(function(b){ b.textContent = art.classList.contains("expanded") ? "收起 ↑" : "展开全文 ↓"; }); } return; }
 });
 $("formSave").addEventListener("click", saveForm);
