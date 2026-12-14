@@ -91,11 +91,13 @@ section{margin-top:64px;scroll-margin-top:90px}
 /* ---------- about ---------- */
 .about{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);line-height:2;font-size:.98rem}
 .about b{color:var(--pink-deep)}
-.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
-.about-grid .stat{background:var(--pink-pale);border-radius:16px;padding:16px;text-align:center}
-.about-grid .stat .num{font-size:1.6rem;font-weight:900;color:var(--pink-deep)}
-.about-grid .stat .lbl{font-size:.82rem;color:var(--ink-soft);margin-top:4px}
-@media(max-width:640px){.about-grid{grid-template-columns:1fr 1fr 1fr;gap:8px}.about-grid .stat{padding:10px 6px}.about-grid .stat .num{font-size:1.2rem}}
+.core-title{font-size:1.15rem;font-weight:900;color:var(--ink);margin-bottom:14px}
+.core-list{display:flex;flex-direction:column;gap:0}
+.core-item{display:grid;grid-template-columns:168px 1fr;gap:16px;padding:13px 0;border-bottom:1.5px dashed var(--line);line-height:1.75}
+.core-item:last-child{border-bottom:none;padding-bottom:2px}
+.core-item .core-name{font-weight:900;color:var(--pink-deep);font-size:.96rem}
+.core-item .core-desc{color:var(--ink-soft);font-size:.92rem}
+@media(max-width:640px){.core-item{grid-template-columns:1fr;gap:2px;padding:12px 0}}
 .resume-bar{margin-top:18px;display:flex;align-items:center;gap:16px;background:var(--pink-pale);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;flex-wrap:wrap}
 .resume-bar .ric{width:52px;height:52px;flex:0 0 auto;border-radius:14px;background:var(--pink-deep);color:#fff;display:flex;align-items:center;justify-content:center}
 .resume-bar .ric svg{width:27px;height:27px}
@@ -154,7 +156,7 @@ section{margin-top:64px;scroll-margin-top:90px}
 .tl-body{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);position:relative}
 .tl-body h3{font-size:1.05rem}
 .tl-body .org{color:var(--pink-deep);font-weight:700;font-size:.85rem;margin:4px 0 8px}
-.tl-body p{margin:0;color:var(--ink-soft);font-size:.9rem;line-height:1.75}
+.tl-body p{margin:0;color:var(--ink-soft);font-size:.9rem;line-height:1.85;white-space:pre-line}
 
 /* ---------- book ---------- */
 .book-zone{display:flex;flex-direction:column;align-items:center;gap:18px}
@@ -328,7 +330,7 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;margin-top:70px;
 <nav>
   <a href="#about">关于我</a>
   <a href="#projects">项目作品</a>
-  <a href="#experience">实践经历</a>
+  <a href="#experience">工作经历</a>
   <a href="#book">电商图册</a>
   <a href="#gallery">视频作品</a>
   <a href="#contact">联系我</a>
@@ -341,7 +343,7 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;margin-top:70px;
     <div>
       <span class="kicker">你好呀，欢迎来到我的小站 ♡</span>
       <h1>我是 <span class="name">黄佳莹</span><br>一个把想法<br>做成作品的人</h1>
-      <p class="sub">喜欢粉色、喜欢动漫，也喜欢把学到的 AI 本事变成真正能用的东西：做 Skill、做网页、拍视频、写判断。这里放着我的项目、经历和作品，慢慢看～</p>
+      <p class="sub">电商运营与内容生产出身，独立完成 AI 产品与 Skill 的设计、测试与开源发布。写真间、AI 带货口播生成工具已上线交付，擅长把 AI 能力落到真实业务场景——从需求拆解、合规校验到上线验证，做能被真正用上的产品。</p>
       <div class="tags"><span>AI Skill 开发</span><span>Agent 产品</span><span>上下文工程</span><span>电商视觉</span><span>视频创作</span></div>
       <div class="hero-btns">
         <a class="btn" href="#projects">看看我的项目 ↓</a>
@@ -371,14 +373,15 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;margin-top:70px;
 
   <!-- ABOUT -->
   <section id="about">
-    <div class="sec-head"><h2>关于我</h2><p>个人简介</p></div>
+    <div class="sec-head"><h2>关于我</h2><p>核心竞争力</p></div>
     <div class="about">
-      <p>我是<b>黄佳莹</b>。过去这段时间，我把大部分精力放在一件事上：<b>把 AI 从“会聊天”变成“会干活”</b>。我跟着 AI 夜校系统学了 10 节课、17 个半小时，又把学到的方法沉淀成一个个可以复用的 Skill——做 PPT 的、找 B-roll 素材的、策划 MG 动画的，每一个都经过真实测试、推到了自己的 GitHub 上。</p>
-      <p>除了写工具，我也做内容和视觉：拍电商图片、剪口播视频、写行业判断文章。我的观点一直没变——<b>通用 AI 只能给你 60 分，剩下的 40 分，得靠自己的经验和判断补上</b>。这个小站，就是我补的那 40 分的一部分。</p>
-      <div class="about-grid">
-        <div class="stat"><div class="num">5+</div><div class="lbl">开源项目 / Skill</div></div>
-        <div class="stat"><div class="num">227</div><div class="lbl">沙盘心世界沙具</div></div>
-        <div class="stat"><div class="num">3918</div><div class="lbl">AI 夜校知识点整理</div></div>
+      <div class="core-title">核心竞争力</div>
+      <div class="core-list">
+        <div class="core-item"><div class="core-name">Skill 工程化</div><div class="core-desc">隐性经验挖掘、标准维度拆解与批量语料蒸馏；以根因定位与对照测试驱动迭代，独立完成 Skill 的设计、测试与开源发布。</div></div>
+        <div class="core-item"><div class="core-name">Agent 产品落地</div><div class="core-desc">理解 Runtime / Tool Call / Skill / Loop / Memory / Harness 六要素，掌握 Loop 与停止条件量化，能把想法落成可上线、可验证的产品。</div></div>
+        <div class="core-item"><div class="core-name">上下文工程</div><div class="core-desc">背景、资料、样例、偏好分层注入，遵循相关、新鲜、有优先级、不冲突与渐进式加载，构建稳定可调用的 Context 与知识库。</div></div>
+        <div class="core-item"><div class="core-name">AI 自媒体全链路</div><div class="core-desc">爆款文案与口播、拉片与 B-roll 匹配、MG 动画策划与带时间码分镜；抖音 SEO、AI 平台 GEO 分发与数据驱动复盘。</div></div>
+        <div class="core-item"><div class="core-name">电商运营</div><div class="core-desc">熟悉店铺全链路运营（选品 / 定价 / SEO / 大促 / 转化漏斗），掌握 AIGC 批量内容生产与内容 SOP 沉淀。</div></div>
       </div>
       <div class="resume-bar">
         <span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></span>
@@ -403,7 +406,7 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;margin-top:70px;
 
   <!-- EXPERIENCE -->
   <section id="experience">
-    <div class="sec-head"><h2>实习与实践经历</h2><p>实习与项目实践都在这里，后续有新的实习可以在管理模式里补上</p></div>
+    <div class="sec-head"><h2>工作经历</h2><p>职责与成果</p></div>
     <button class="add-btn" data-add="experience">＋ 新增经历</button>
     <div class="timeline" id="expList"></div>
   </section>
@@ -599,19 +602,15 @@ var DATA = {
   contact: { wechat: "BJYX4288", email: "2366140362@qq.com" },
   projects: [
     { title: "写真间 · AI 写真与职业照", tag: "AI 产品 · 已上线", desc: "一张自拍，生成整套写真和职业照。写真 5 种风格一次生成 4 张，职业照 11 种风格一次 3 张，锁死脸型五官，只换服装、背景与光。一套约 45 秒，单张成本约 0.13 元；账号、额度、兑换码与后台已打通，生成失败自动退额度。", link: "https://ai-portrait-saas-production.up.railway.app", linkText: "打开写真间", caseStudy: true },
-    { title: "AI 带货口播生成工具", tag: "AI 工具 · 已上线", desc: "为牙刷电商做的图片分析与口播生成工具：上传产品正、侧、背面图，自动提取刷头、刷毛、手柄等可核对卖点，无法确认的不进文案；按低价型、品质型两种打法，单次生成 8 条约 30–35 秒不同场景口播，并过滤虚构体验与夸大功效。13 个测试文件、62 条自动化测试覆盖图片分析、事实过滤与文案生成。", link: "https://85huangjiaying.github.io/linjisheng-oh/", linkText: "在线体验" },
+    { title: "AI 带货口播生成工具", tag: "AI 工具 · 已上线", desc: "面向牙刷电商内容生产的图片分析与口播生成工具。支持上传产品正、侧、背面图（包装正反面可选），区分外观信息与包装文字信息，提取刷头、刷毛、手柄等可核对卖点，无法可靠确认的信息不进入文案；按低价型、品质型定位，单次生成 8 条约 30–35 秒差异化口播，覆盖多类使用场景；内置合规过滤，拦截虚构体验、夸大功效与无依据参数。13 个测试文件、62 条自动化测试覆盖图片分析、事实过滤、文案生成与接口。", link: "https://85huangjiaying.github.io/linjisheng-oh/", linkText: "在线体验" },
     { title: "沙盘心世界", tag: "互动网页 · 心理测评", desc: "一个可以亲手摆的心理沙盘：选天气、塑地形，从 227 件沙具里摆下此刻的心意，最后生成一份专属的内心画像报告。已经升级成 3D 立体版，带雨声、风声、鸟鸣和背景音乐。", link: "https://85huangjiaying.github.io/sha-pan-xin-shi-jie/", linkText: "打开网页玩一玩", caseStudy: "shapan" },
     { title: "Keynote PPT Skill", tag: "AI Skill · 设计", desc: "把发布会级 PPT 的设计方法沉淀成可复用的 AI Skill：5 个发布会模板、54 页实测渲染通过，配套测试 81 项全过，已开源。", link: "https://github.com/85huangjiaying/keynote-ppt", linkText: "GitHub 仓库" },
     { title: "口播 B-roll 选片 Skill", tag: "AI Skill · 视频", desc: "读逐字稿、规划画面节拍、去真实素材库搜片并逐一核验，再按时间码对齐，输出可编辑的选片板和剪辑清单，让口播视频配画面不再靠感觉。", link: "https://github.com/85huangjiaying/talking-head-broll", linkText: "GitHub 仓库" },
-    { title: "硬核 MG 动画 Skill", tag: "AI Skill · 动画", desc: "把一句文案识别成语义信号，组合方法栈，生成 MiniMax H3 能直接执行的 4–15 秒 MG 动画导演方案；第一个真实方案自评 89 分、验证一次通过。", link: "https://github.com/85huangjiaying/hardcore-mg-skill", linkText: "GitHub 仓库" },
-    { title: "AI 夜校知识图谱", tag: "内容 · 整理", desc: "把 10 节 AI 夜校课程整理成一张 3918 个知识点的思维导图和一份 56 页总结文档，每条知识点都标注了出自哪节课，可以按课切换、逐层展开、跨课搜索。", link: "https://github.com/85huangjiaying", linkText: "去 GitHub 看更多" }
+    { title: "硬核 MG 动画 Skill", tag: "AI Skill · 动画", desc: "把一句文案识别成语义信号，组合方法栈，生成 MiniMax H3 能直接执行的 4–15 秒 MG 动画导演方案；第一个真实方案自评 89 分、验证一次通过。", link: "https://github.com/85huangjiaying/hardcore-mg-skill", linkText: "GitHub 仓库" }
   ],
   experience: [
-    { role: "日化产品短视频与电商视觉", org: "程祥日化有限公司 · 2026.02 – 2026.11", desc: "负责日化产品短视频实拍与图片精拍，月均产出 240 条短视频、360 张电商主图与场景图；用即梦补动态镜头与实拍混剪，单条成片工时缩短 50%，累计交付成片 800 条；直播录屏二次剪辑单条播放量 2–20 万，并将素材分析—脚本生成—配音字幕—批量出片沉淀为复用 20 次的标准化 SOP。" },
-    { role: "店铺运营与直播统筹", org: "增强电商有限公司 · 2024.01 – 2026.01", desc: "负责店铺运营全链路：选品、定价、商品结构优化、上新与 SEO 标题优化，推动销售额提升 20%；策划 618、双 11 大促并拆解流量—加购—成交漏斗，转化率提升 15%；统筹直播脚本、场控与后台管理，平均观看人数提升 30%，品牌线上曝光提升 40%。" },
-    { role: "AI 工具与 Skill 开发实践", org: "个人项目 · 2026 年持续进行", desc: "独立完成多个 AI Skill 的设计、测试与开源发布：走分支开发、验证通过再合并的流程，测试全过才上线；其中沙盘心世界从平面版一路迭代到 3D 版，按真实使用反馈改了五轮以上。" },
-    { role: "电商视觉与图片创作", org: "电商图片作品积累", desc: "围绕粉调氛围做商品平铺与场景图：护肤、包包配饰、彩妆、毛绒小物等品类，注重构图、光线和成套的视觉统一，作品收在下方图册里。" },
-    { role: "视频拍摄与剪辑", org: "日常与主题短片", desc: "用 DJI Osmo Pocket 3 拍摄日常与主题短片，尝试库洛米主题房、魔法学院风等造型场景；同时探索口播 B-roll 选片与 MG 动画在短片里的用法。" }
+    { role: "程祥日化有限公司", org: "2026.02 – 2026.11", desc: "• 独立完成日化产品短视频实拍与图片精拍，覆盖布景、布光、构图、运镜及细节特写全流程，月均产出 240 条短视频、360 张电商主图与场景图素材，为店铺及直播间提供原生内容支持。\n• 引入 AI 视频生成工具即梦补足产品动态镜头、场景化宣传片段与创意特效，与实拍素材融合混剪，提升画面质感与批量产出效率，单条成片制作工时缩短 50%。\n• 基于 PR、剪映完成素材筛选、调色、节奏卡点、字幕包装及商业成片输出，针对种草、测评、硬广、直播引流四类场景差异化调整叙事节奏，累计交付成片 800 条。\n• 二次剪辑直播录屏，提炼产品讲解、功能演示与成交高光片段，经字幕引导与话术包装转化为短视频引流素材，单条视频播放量达 2–20 万。\n• 借助大模型完成选题、脚本、卖点文案生成及违禁词合规校验，并将素材分析—脚本生成—配音字幕—批量出片流程沉淀为标准化 SOP，累计复用 20 次，支撑内容规模化生产。" },
+    { role: "增强电商有限公司", org: "2024.01 – 2026.01", desc: "• 深度参与店铺运营策略制定、市场调研与竞品分析，独立承担选品、定价、商品结构优化、上新及 SEO 标题优化，推动店铺整体销售额提升 20%。\n• 策划 618、双 11 等大促方案，撰写活动文案、设计阶梯促销玩法；基于销售与用户行为报表拆解流量—加购—成交漏斗，定位转化瓶颈并迭代策略，店铺整体转化率提升 15%。\n• 统筹直播全链路执行，涵盖脚本撰写、场控及后台商品、价格、库存管理，优化主播互动与产品讲解话术，直播间平均观看人数提升 30%。\n• 独立完成品牌种草与产品展示短视频的脚本、拍摄及 PR / 剪映剪辑，结合 AIGC 批量生成内容素材，品牌线上曝光度提升 40%。\n• 统筹库存、采购、仓储与发货协同，重构供应链对接流程，物流综合成本降低 8%。\n• 从 0 到 1 搭建售后处理流程，明确响应时效与问题闭环机制，售后响应时长缩短 20%，差评率下降 20%。" }
   ],
   gallery: [
     { type: "video", src: "assets/video-01.mp4", cap: "活力28洗衣液 · 直播故事片" },
@@ -626,8 +625,6 @@ var DATA = {
       { html: IG_DELIVERY, after: 7 },
       { html: IG_THREE, after: 24 }
     ], body: "一张职业照，成本一毛三。\n\n这是我上周把「写真间」跑通时算出来的数：接火山方舟的生图模型，一套四张写真、四十五秒出图，单张成本约 0.13 元。放在两年前，这个价格不可想象；放在今天，它已经不是新闻。\n\n斯坦福《2025 年 AI 指数报告》里有个数字：达到 GPT-3.5 水平的模型推理成本，不到两年里降了 280 多倍，从每百万 token 20 美元降到 0.07 美元。生成这件事，正在以肉眼可见的速度变成水电煤——便宜、稳定、谁都接得上。\n\n所以我想先把一个判断放在前面：AIGC 的上半场拼的是「能不能生成」，下半场拼的是「能不能交付」。而大多数人，还停留在上半场的打法里。\n\n一、所有人都在用，但没几个人赚到钱\n\n麦肯锡 2025 年的全球 AI 应用调研，样本是 105 个国家近两千家企业：88% 的企业已经在至少一个职能里常态化使用 AI，中国企业生成式 AI 的使用率是 83%，还高于全球平均。但已着手把 AI 规模化推进的只有约三分之一；能把 AI 和利润（EBIT）影响挂上钩的只有 39%，而且其中多数说影响不到利润的 5%。被麦肯锡定义为「AI 高绩效企业」的，只占 6%。\n\n这组数字和我自己的体感完全对得上。我做电商图、做口播视频、做 B-roll 选片，身边几乎每个同行都在用 AI 出图出文案。但你问谁的生意因为 AI 变好了，大多数人答不上来。工具普及了，价值没有跟上。中间差的那一截，就是「交付」。\n\n什么叫交付？生成一张图不叫交付，把图按规格、按节奏、按品牌调性稳定地送进商品详情页，叫交付。生成一段文案不叫交付，让它过审、转化、能复用，叫交付。生成和交付之间，隔着一整套工作流：选什么、验什么、谁拍板、错了怎么退回。\n\n二、我踩过的坑，基本都出在「生成之后」\n\n回头看我这一年做的几个东西，真正卡住我的，从来不是模型不够聪明。\n\n做写真间的时候，生成早就通了，卡住我的是验证码发不出去——五家境外邮件服务商挨个试，注册风控、手机验证、人工审核，一家一家被挡回来。产品逻辑里最不起眼的一环，成了上线前最大的墙。做沙盘心世界的时候，画面和计分都做完了，卡住我的是拖拽落点被抽屉挡住一半，沙具放不进去。做个人网站的时候，卡住我的是邮件链接在内嵌页面里点不开。\n\n这些坑有个共同点：它们都不在「生成」里，全在「交付」的最后一公里。模型负责把东西做出来，但东西能不能被真人用上、付上钱、传出去，是另一套功夫。这套功夫没有捷径，只能一寸一寸验。\n\n三、通用 AI 只能给你 60 分，剩下的 40 分得自己补\n\n这是我这一年最深的一个体会。通用模型给所有人的都是同一份 60 分：图能看，文案能读，代码能跑。但 60 分的东西进不了生意——电商图差一点质感就没转化，职业照脸不像本人就没人付费，口播脚本没有钩子就没人看完。\n\n剩下的 40 分是什么？是我把自己的经验拆开、写成规则的过程。做 B-roll 选片，我把「什么画面配什么台词」拆成节拍和验收标准，做成了 skill；做 MG 动画，我把导演方案的字段和校验写死，让每次输出都可执行；做 PPT，我把发布会的设计规范沉淀成模板和测试。说白了，就是把脑子里「我觉得这样对」的东西，蒸馏成 AI 能照着做的字段、规范和验收线。\n\n这里有个很朴素的道理：模糊的输入，必然得到模糊的输出。你自己没想清楚要什么、好坏怎么判，AI 给你的只能是平均数。先想清楚，再让 AI 干；想不清楚，就让它一轮一轮追问你，把你脑子里的东西挤出来。这个顺序反过来，返工的成本是十倍。\n\n四、从结果倒推，而不是从工具出发\n\n我现在做任何东西，顺序都反过来了：先定结果和验收标准，再倒推动作。\n\n写真间先定的不是用什么模型，而是「一张自拍，四十五秒，四张能直接下载的图，单张成本压到一毛多」——模型选型、风格数量、定价（9.9 元 5 套、19.9 元月度）都是从这个结果倒推出来的。沙盘先定的不是技术方案，而是内容计划：六个维度、权重怎么算、报告怎么说才不越界，确认完了才动手写页面。\n\n麦肯锡那 6% 的高绩效企业，做对的事里排第一的也是这个：重塑工作流，而不是堆工具。55% 的高绩效企业在部署 AI 时根本性地重新设计了工作流程。工具人人都能买，流程只有自己能改。\n\n五、所以下半场，普通人该练什么\n\n我的判断是三条。\n\n第一，练「定义问题」的能力。模型越便宜，提问和验收越值钱。你能把目标、边界、好坏标准说清楚，你就能调动比你强得多的产能；说不清楚，再强的模型也只是个高级聊天对象。\n\n第二，把经验做成资产。你的审美、你的行业 know-how、你踩过的坑，不要只存在脑子里。拆成字段、写成规范、做成 skill 或模板，它就从「你的感觉」变成「可复用的产能」。这是普通人对抗模型同质化的唯一办法——模型给所有人的都一样，你的 40 分只属于你。\n\n第三，死磕最后一公里。注册、支付、验证码、手机端能不能打开、微信里预览图出不出来——这些不起眼的环节，决定了你的东西是作品还是产品。AIGC 时代最稀缺的不是生成能力，是把东西真正送到用户手里、并且收到钱的能力。\n\n生成已经免费了。交付，才是新的护城河。\n\n数据来源：麦肯锡《2025 年 AI 应用现状调研》（2025 年 11 月，105 个国家 1,993 份问卷）；斯坦福 HAI《2025 年 AI 指数报告》。" },
-    { title: "花了 17 个半小时上 AI 夜校，我只记住了一件事", date: "2026 年 12 月", excerpt: "10 节课、3918 个知识点，最后沉淀下来的只有一句：工具会过时，判断不会。", body: "17 个半小时，10 节课，我记满了笔记，也整理出了 3918 个知识点的思维导图。但如果只能带走一件事，那就是：AI 给出的是平均答案，而你要的是自己的答案。\n\n课上讲的方法、工具、提示词，半年后可能全换一遍。真正留下来的，是你看问题的角度——先想清楚要解决谁的什么问题，再去挑工具，而不是反过来。\n\n所以我后来做的每个 Skill，第一页写的都不是功能，而是它替谁省了哪一步、补了哪块判断。这大概就是这 17 个半小时最值钱的地方。" },
-    { title: "通用 AI 只能给你 60 分，剩下的 40 分得自己补", date: "2026 年 12 月", excerpt: "这是我在做 MG 动画方案时最深的体会：AI 的产出是起点，不是成品。", body: "这句话最初是我给一个 MG 动画方案做自评时写下的口径：画面里 60 分的东西，通用 AI 直接就能给；剩下的 40 分——节奏对不对、梗准不准、有没有编造原文没有的东西——只能靠人来把关。\n\n我越来越觉得，这就是接下来几年最关键的分工：AI 负责把产量拉满，人负责把判断拉满。谁的 40 分补得好，谁的作品就认得出是谁做的。\n\n补这 40 分没有捷径，就是一次次真实地做、真实地验、真实地改。我这个小站里的每个项目，都是这么磨出来的。" },
     { title: "为什么我开始把经验做成 Skill", date: "2026 年 12 月", excerpt: "经验放在脑子里会忘、会走样；做成 Skill，它就能被复用、被测试、被改进。", images: [
       { html: IG_BRAIN, after: 6 },
       { html: IG_STEPS, after: 16 },
