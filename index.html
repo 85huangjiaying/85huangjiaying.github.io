@@ -342,7 +342,7 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;margin-top:70px;
       <span class="kicker">你好呀，欢迎来到我的小站 ♡</span>
       <h1>我是 <span class="name">黄佳莹</span><br>一个把想法<br>做成作品的人</h1>
       <p class="sub">喜欢粉色、喜欢动漫，也喜欢把学到的 AI 本事变成真正能用的东西：做 Skill、做网页、拍视频、写判断。这里放着我的项目、经历和作品，慢慢看～</p>
-      <div class="tags"><span>AI Skill 开发</span><span>电商视觉</span><span>视频创作</span><span>前端小站</span><span>内容写作</span></div>
+      <div class="tags"><span>AI Skill 开发</span><span>Agent 产品</span><span>上下文工程</span><span>电商视觉</span><span>视频创作</span></div>
       <div class="hero-btns">
         <a class="btn" href="#projects">看看我的项目 ↓</a>
         <a class="btn ghost" href="https://github.com/85huangjiaying" target="_blank" rel="noopener">GitHub 主页</a>
@@ -505,7 +505,7 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;margin-top:70px;
       <a class="btn" href="assets/resume.pdf" download="黄佳莹-简历.pdf">下载 PDF</a>
       <button class="close-x" data-close="resumeOverlay" aria-label="关闭简历" type="button">✕</button>
     </div>
-    <img src="assets/resume-page.jpg" alt="黄佳莹的简历：一页 A4，含核心竞争力、工作经历、项目经历、专业技能与自我评价" />
+    <img src="assets/resume-page.jpg" alt="黄佳莹的简历：一页 A4，含工作经历、项目经历与专业技能" />
     <div class="rv-foot">
       <a class="btn ghost" href="assets/resume.pdf" download="黄佳莹-简历.pdf">下载简历 PDF</a>
     </div>
@@ -599,6 +599,7 @@ var DATA = {
   contact: { wechat: "BJYX4288", email: "2366140362@qq.com" },
   projects: [
     { title: "写真间 · AI 写真与职业照", tag: "AI 产品 · 已上线", desc: "一张自拍，生成整套写真和职业照。写真 5 种风格一次生成 4 张，职业照 11 种风格一次 3 张，锁死脸型五官，只换服装、背景与光。一套约 45 秒，单张成本约 0.13 元；账号、额度、兑换码与后台已打通，生成失败自动退额度。", link: "https://ai-portrait-saas-production.up.railway.app", linkText: "打开写真间", caseStudy: true },
+    { title: "AI 带货口播生成工具", tag: "AI 工具 · 已上线", desc: "为牙刷电商做的图片分析与口播生成工具：上传产品正、侧、背面图，自动提取刷头、刷毛、手柄等可核对卖点，无法确认的不进文案；按低价型、品质型两种打法，单次生成 8 条约 30–35 秒不同场景口播，并过滤虚构体验与夸大功效。13 个测试文件、62 条自动化测试覆盖图片分析、事实过滤与文案生成。", link: "https://85huangjiaying.github.io/linjisheng-oh/", linkText: "在线体验" },
     { title: "沙盘心世界", tag: "互动网页 · 心理测评", desc: "一个可以亲手摆的心理沙盘：选天气、塑地形，从 227 件沙具里摆下此刻的心意，最后生成一份专属的内心画像报告。已经升级成 3D 立体版，带雨声、风声、鸟鸣和背景音乐。", link: "https://85huangjiaying.github.io/sha-pan-xin-shi-jie/", linkText: "打开网页玩一玩", caseStudy: "shapan" },
     { title: "Keynote PPT Skill", tag: "AI Skill · 设计", desc: "把发布会级 PPT 的设计方法沉淀成可复用的 AI Skill：5 个发布会模板、54 页实测渲染通过，配套测试 81 项全过，已开源。", link: "https://github.com/85huangjiaying/keynote-ppt", linkText: "GitHub 仓库" },
     { title: "口播 B-roll 选片 Skill", tag: "AI Skill · 视频", desc: "读逐字稿、规划画面节拍、去真实素材库搜片并逐一核验，再按时间码对齐，输出可编辑的选片板和剪辑清单，让口播视频配画面不再靠感觉。", link: "https://github.com/85huangjiaying/talking-head-broll", linkText: "GitHub 仓库" },
@@ -606,6 +607,8 @@ var DATA = {
     { title: "AI 夜校知识图谱", tag: "内容 · 整理", desc: "把 10 节 AI 夜校课程整理成一张 3918 个知识点的思维导图和一份 56 页总结文档，每条知识点都标注了出自哪节课，可以按课切换、逐层展开、跨课搜索。", link: "https://github.com/85huangjiaying", linkText: "去 GitHub 看更多" }
   ],
   experience: [
+    { role: "日化产品短视频与电商视觉", org: "程祥日化有限公司 · 2026.02 – 2026.11", desc: "负责日化产品短视频实拍与图片精拍，月均产出 240 条短视频、360 张电商主图与场景图；用即梦补动态镜头与实拍混剪，单条成片工时缩短 50%，累计交付成片 800 条；直播录屏二次剪辑单条播放量 2–20 万，并将素材分析—脚本生成—配音字幕—批量出片沉淀为复用 20 次的标准化 SOP。" },
+    { role: "店铺运营与直播统筹", org: "增强电商有限公司 · 2024.01 – 2026.01", desc: "负责店铺运营全链路：选品、定价、商品结构优化、上新与 SEO 标题优化，推动销售额提升 20%；策划 618、双 11 大促并拆解流量—加购—成交漏斗，转化率提升 15%；统筹直播脚本、场控与后台管理，平均观看人数提升 30%，品牌线上曝光提升 40%。" },
     { role: "AI 工具与 Skill 开发实践", org: "个人项目 · 2026 年持续进行", desc: "独立完成多个 AI Skill 的设计、测试与开源发布：走分支开发、验证通过再合并的流程，测试全过才上线；其中沙盘心世界从平面版一路迭代到 3D 版，按真实使用反馈改了五轮以上。" },
     { role: "电商视觉与图片创作", org: "电商图片作品积累", desc: "围绕粉调氛围做商品平铺与场景图：护肤、包包配饰、彩妆、毛绒小物等品类，注重构图、光线和成套的视觉统一，作品收在下方图册里。" },
     { role: "视频拍摄与剪辑", org: "日常与主题短片", desc: "用 DJI Osmo Pocket 3 拍摄日常与主题短片，尝试库洛米主题房、魔法学院风等造型场景；同时探索口播 B-roll 选片与 MG 动画在短片里的用法。" }
