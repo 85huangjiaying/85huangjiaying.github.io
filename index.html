@@ -381,12 +381,12 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;margin-top:70px;
     <div class="about">
       <div class="core-title">自我介绍</div>
       <div class="core-list">
-        <div class="core-item"><div class="core-name">执行力强</div><div class="core-desc">目标拆解与闭环交付：习惯把目标拆到可执行的动作并跑通全流程。电商大促从选品、定价、活动方案到复盘全链路落地，AI 产品从需求拆解、开发到上线验证均独立交付，不停留在方案层。</div></div>
-        <div class="core-item"><div class="core-name">思考能力</div><div class="core-desc">结构化思维与根因分析：遇到问题先分层拆解、定位根因再动手。店铺转化下滑时按流量—加购—成交漏斗逐层排查瓶颈，Skill 迭代坚持根因定位与对照测试，不只修表面现象。</div></div>
-        <div class="core-item"><div class="core-name">思维角度多元</div><div class="core-desc">用户视角、商业视角与技术视角灵活切换：做 AI 带货口播工具时，同时考虑商家降本诉求、消费者决策动机与模型能力及合规边界；做内容时兼顾用户共鸣与商业转化目标。</div></div>
-        <div class="core-item"><div class="core-name">学习与迭代速度快</div><div class="core-desc">快速验证、复盘沉淀：新工具与新方法先小步验证、跑通再放大，并沉淀为可复用资产。内容生产流程沉淀为复用 20 次的标准化 SOP，课程方法蒸馏成 Skill 并开源上线，踩坑即更新。</div></div>
-        <div class="core-item"><div class="core-name">思考角度</div><div class="core-desc">七项元认知：结果导向（先定义真实目标与验收标准）、根因性节点（找到真正决定结果的关键变量）、结构化思维（分层拆解、字段化表达）、归因分析（区分事实、推断与未知）、量化思维（用数据和分数判断好坏）、Context 沉淀（经验写成可复用的 Skill 与 SOP）、Context 降熵（只留有效信息，让 AI 记得住、用得对）。</div></div>
-        <div class="core-item"><div class="core-name">结果导向</div><div class="core-desc">用数据和上线成果说话：店铺销售额提升 20%、转化率提升 15%，短视频单条播放量达 2–20 万；产品以写真间、口播生成工具的实际上线与 62 项自动化测试通过作为交付标准。</div></div>
+        <div class="core-item"><div class="core-name">执行力强</div><div class="core-desc">目标拆到动作、全流程跑通：电商大促全链路落地，AI 产品独立交付上线，不停留在方案层。</div></div>
+        <div class="core-item"><div class="core-name">思考能力</div><div class="core-desc">先分层拆解、定位根因再动手，不只修表面现象。</div></div>
+        <div class="core-item"><div class="core-name">思维角度多元</div><div class="core-desc">用户、商业、技术三视角切换：兼顾商家降本、消费者决策与模型合规边界。</div></div>
+        <div class="core-item"><div class="core-name">学习与迭代速度快</div><div class="core-desc">小步验证、跑通放大、沉淀成资产：SOP 复用 20 次，方法蒸馏成 Skill 开源上线。</div></div>
+        <div class="core-item"><div class="core-name">思考角度</div><div class="core-desc">七项元认知：结果导向、根因性节点、结构化思维、归因分析、量化思维、Context 沉淀、Context 降熵。</div></div>
+        <div class="core-item"><div class="core-name">结果导向</div><div class="core-desc">用数据说话：销售额提升 20%、转化率提升 15%，产品以上线与 62 项测试通过为交付标准。</div></div>
       </div>
       <div class="resume-bar">
         <span class="ric" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/></svg></span>
@@ -605,13 +605,13 @@ var CASE_SHAPAN = '<h3 class="cv-name">沙盘心世界 · 互动心理沙盘</h3
 var DATA = {
   contact: { wechat: "BJYX4288", email: "2366140362@qq.com" },
   projects: [
-    { title: "写真间 · AI 写真与职业照", tag: "AI 产品 · 已上线", desc: "一张自拍，生成整套写真和职业照。写真 5 种风格一次生成 4 张，职业照 11 种风格一次 3 张，锁死脸型五官，只换服装、背景与光。一套约 45 秒，单张成本约 0.13 元；账号、额度、兑换码与后台已打通，生成失败自动退额度。", link: "https://ai-portrait-saas-production.up.railway.app", linkText: "打开写真间", rag: "assets/rag-xiezhenjian.pdf", prd: "assets/prd-xiezhenjian.pdf" },
-    { title: "AI 带货口播生成工具", tag: "AI 工具 · 已上线", desc: "面向牙刷电商内容生产的图片分析与口播生成工具。支持上传产品正、侧、背面图（包装正反面可选），区分外观信息与包装文字信息，提取刷头、刷毛、手柄等可核对卖点，无法可靠确认的信息不进入文案；按低价型、品质型定位，单次生成 8 条约 30–35 秒差异化口播，覆盖多类使用场景；内置合规过滤，拦截虚构体验、夸大功效与无依据参数。13 个测试文件、62 条自动化测试覆盖图片分析、事实过滤、文案生成与接口。", link: "https://85huangjiaying.github.io/linjisheng-oh/", linkText: "在线体验", rag: "assets/rag-koubo.pdf", prd: "assets/prd-koubo.pdf" },
-    { title: "原产地水饮工坊", tag: "AI 产品 · 文案海报", desc: "面向水饮商家的诗意文案与海报样机生成工具：输入饮品名，自动匹配黄金风土产区，按 12 条铁律起稿、11 项自动质检，约 40 秒交付主文案、海报金句、营销海报与杯套纸袋样机。12 种海报风格（经典 2 种加微缩创意 10 种），提示词先过 10 项质检再出图，海报中文零错字；四件套可打包下载，样机本地渲染改字零成本。", link: "https://origin-drink-workshop-production.up.railway.app", linkText: "在线体验", rag: "assets/rag-origin-drink.pdf", prd: "assets/prd-origin-drink.pdf" },
-    { title: "沙盘心世界", tag: "互动网页 · 心理测评", desc: "一个可以亲手摆的心理沙盘：选天气、塑地形，从 227 件沙具里摆下此刻的心意，最后生成一份专属的内心画像报告。已经升级成 3D 立体版，带雨声、风声、鸟鸣和背景音乐。", link: "https://85huangjiaying.github.io/sha-pan-xin-shi-jie/", linkText: "打开网页玩一玩", caseStudy: "shapan" },
-    { title: "口播 B-roll 选片 Skill", tag: "AI Skill · 视频", desc: "读逐字稿、规划画面节拍、去真实素材库搜片并逐一核验，再按时间码对齐，输出可编辑的选片板和剪辑清单，让口播视频配画面不再靠感觉。", link: "https://github.com/85huangjiaying/talking-head-broll", linkText: "GitHub 仓库" },
-    { title: "硬核 MG 动画 Skill", tag: "AI Skill · 动画", desc: "把一句文案识别成语义信号，组合方法栈，生成 MiniMax H3 能直接执行的 4–15 秒 MG 动画导演方案；第一个真实方案自评 89 分、验证一次通过。", link: "https://github.com/85huangjiaying/hardcore-mg-skill", linkText: "GitHub 仓库" },
-    { title: "Markdown 企业知识库清洗", tag: "Skill · 数据清理", desc: "把 PDF、扫描件、Excel、Word、PPT、手写稿、发票、纸质书籍、网盘碎片、内训视频等混杂企业资料，高保真转换为结构统一、可检索、可追溯的 Markdown 知识库，可直接用于 RAG 与企业知识问答 Agent。保真红线：只做转换与低风险纠错，不改写、不压缩、不编造，数字日期专名原样保留。可追溯：统一元数据加来源锚点，每个知识块能回到原件页码/工作表/时间码。版本与冲突治理：重复判定、权威版本只认显式证据，冲突登记不擅自裁决。确定性质量门：自带健康检查脚本校验结构与台账覆盖。", link: "https://github.com/85huangjiaying/enterprise-kb-markdown-cleaner", linkText: "GitHub 开源仓库" }
+    { title: "写真间 · AI 写真与职业照", tag: "AI 产品 · 已上线", desc: "一张自拍生成整套写真与职业照：写真 5 风格、职业照 11 风格，锁五官换服装背景，约 45 秒一套，失败自动退额度。", link: "https://ai-portrait-saas-production.up.railway.app", linkText: "打开写真间", rag: "assets/rag-xiezhenjian.pdf", prd: "assets/prd-xiezhenjian.pdf" },
+    { title: "AI 带货口播生成工具", tag: "AI 工具 · 已上线", desc: "上传商品图提取可核对卖点，无依据信息不进文案；单次生成 8 条差异化口播，内置合规过滤，62 条自动化测试。", link: "https://85huangjiaying.github.io/linjisheng-oh/", linkText: "在线体验", rag: "assets/rag-koubo.pdf", prd: "assets/prd-koubo.pdf" },
+    { title: "原产地水饮工坊", tag: "AI 产品 · 文案海报", desc: "输入饮品名约 40 秒交付文案与海报样机：12 条铁律起稿、11 项质检、12 种海报风格，四件套打包下载。", link: "https://origin-drink-workshop-production.up.railway.app", linkText: "在线体验", rag: "assets/rag-origin-drink.pdf", prd: "assets/prd-origin-drink.pdf" },
+    { title: "沙盘心世界", tag: "互动网页 · 心理测评", desc: "亲手摆的心理沙盘：选天气、塑地形、227 件沙具，生成专属内心画像报告，3D 立体版带环境音。", link: "https://85huangjiaying.github.io/sha-pan-xin-shi-jie/", linkText: "打开网页玩一玩", caseStudy: "shapan" },
+    { title: "口播 B-roll 选片 Skill", tag: "AI Skill · 视频", desc: "读逐字稿规划画面节拍，真实素材库搜片核验，按时间码对齐出选片板与剪辑清单。", link: "https://github.com/85huangjiaying/talking-head-broll", linkText: "GitHub 仓库" },
+    { title: "硬核 MG 动画 Skill", tag: "AI Skill · 动画", desc: "把文案识别成语义信号，生成 MiniMax H3 可直接执行的 4–15 秒 MG 动画导演方案。", link: "https://github.com/85huangjiaying/hardcore-mg-skill", linkText: "GitHub 仓库" },
+    { title: "Markdown 企业知识库清洗", tag: "Skill · 数据清理", desc: "混杂企业资料高保真转统一 Markdown 知识库：保真不改写、来源可追溯、冲突登记不裁决，可直接用于 RAG。", link: "https://github.com/85huangjiaying/enterprise-kb-markdown-cleaner", linkText: "GitHub 开源仓库" }
   ],
   experience: [
     { role: "程祥日化有限公司", org: "2026.02 – 2026.11", desc: "• 独立完成日化产品短视频实拍与图片精拍，覆盖布景、布光、构图、运镜及细节特写全流程，月均产出 240 条短视频、360 张电商主图与场景图素材，为店铺及直播间提供原生内容支持。\n• 引入 AI 视频生成工具即梦补足产品动态镜头、场景化宣传片段与创意特效，与实拍素材融合混剪，提升画面质感与批量产出效率，单条成片制作工时缩短 50%。\n• 基于 PR、剪映完成素材筛选、调色、节奏卡点、字幕包装及商业成片输出，针对种草、测评、硬广、直播引流四类场景差异化调整叙事节奏，累计交付成片 800 条。\n• 二次剪辑直播录屏，提炼产品讲解、功能演示与成交高光片段，经字幕引导与话术包装转化为短视频引流素材，单条视频播放量达 2–20 万。\n• 借助大模型完成选题、脚本、卖点文案生成及违禁词合规校验，并将素材分析—脚本生成—配音字幕—批量出片流程沉淀为标准化 SOP，累计复用 20 次，支撑内容规模化生产。" },
