@@ -432,16 +432,10 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;margin-top:70px;
 
   <!-- BOOK -->
   <section id="book">
-    <div class="sec-head"><h2>电商图册</h2><p>一本电商类目的图册，装订成了一本小书——点封面打开，点页面或按钮翻页</p></div>
-    <div class="book-zone">
-      <div class="book-scene">
-        <div class="book" id="bookEl" aria-label="电商图片小书"></div>
-      </div>
-      <div class="book-controls">
-        <button class="btn ghost" id="bookPrev">← 上一页</button>
-        <span class="pageinfo" id="bookInfo">封面</span>
-        <button class="btn" id="bookNext">翻开看看 →</button>
-      </div>
+    <div class="sec-head"><h2>电商图册</h2><p>滚动卡片——拖动可以转，点任意一张放大看</p></div>
+    <div class="ring-zone">
+      <div class="ring-scene" id="bookRingScene"><div class="ring" id="bookRingEl"></div></div>
+      <p class="ring-hint">← 拖动旋转 · 点击放大 →</p>
     </div>
   </section>
 
@@ -628,13 +622,7 @@ var DATA = {
     { title: "硬核 MG 动画 Skill", tag: "AI Skill · 动画", desc: "把文案识别成语义信号，生成 MiniMax H3 可直接执行的 4–15 秒 MG 动画导演方案。", link: "https://github.com/85huangjiaying/hardcore-mg-skill", linkText: "GitHub 仓库" },
     { title: "Markdown 企业知识库清洗", tag: "Skill · 数据清理", desc: "混杂企业资料高保真转统一 Markdown 知识库：保真不改写、来源可追溯、冲突登记不裁决，可直接用于 RAG。", link: "https://github.com/85huangjiaying/enterprise-kb-markdown-cleaner", linkText: "GitHub 开源仓库" }
   ],
-  experience: [{"role": "程祥日化有限公司", "org": "2026.02 – 2026.11", "desc": "• 跨团队合作：负责日化短视频实拍与图片精拍，定下布景、布光、构图、运镜、细节特写的拍摄验收标准，和剪辑、文案专员按标准协同。一个月交付 240 条短视频、360 张主图及场景图，覆盖店铺与直播间素材。
-• 多模态大模型：实拍拍不出的动态镜头用即梦生成再与实拍混剪，按画面一致、无穿帮、不虚构功效筛掉不可用片段，单条制作时间缩短一半；用 PR 和剪映选素材、调色、卡点、字幕，按种草、测评、硬广、直播引流四种节奏分别剪辑，累计交付 800 条成片。
-• 把直播录屏剪成短视频，挑讲解、演示和成交片段加字幕和引导话术，单条播放量 2 万到 20 万。
-• 设计大模型出初稿 → 模型过违禁词 → 人工终审的人机分工流程，明确必须人工兜底的环节；沉淀成覆盖素材分析、脚本、配音字幕、批量出片的 SOP 并复用 20 次。"}, {"role": "增强电商有限公司", "org": "2024.01 – 2026.01", "desc": "• 主导店铺运营，做市场调研与竞品拆解，定选品、定价、商品结构、上新节奏与 SEO 标题，店铺销售额涨了 20%。
-• 数据分析、BI 看板、A/B 测试与归因：策划 618、双 11 大促，活动文案和阶梯促销玩法独立撰写；搭建流量—加购—成交漏斗看板，按环节定位流失并排优先级迭代，做 A/B 归因，转化率提了 15%。
-• 直播全程跟场，写脚本做场控、盯后台商品价格和库存，与主播几轮对齐并调整话术，平均观看人数涨 30%。品牌种草和产品展示视频从脚本、拍摄到剪辑独立负责，素材缺口用即梦 / Seedream 补位并做合规复核，线上曝光提升 40%。
-• 库存、采购、仓储、发货的对接流程重新理了一遍，和不同部门跨团队合作，物流成本降 8%；售后流程从零搭起，定了响应时效和问题闭环规矩，响应时间短 20%，差评率降 20%。"}],
+  experience: [{"role": "程祥日化有限公司", "org": "2026.02 – 2026.11", "desc": "• 跨团队合作：负责日化短视频实拍与图片精拍，定下布景、布光、构图、运镜、细节特写的拍摄验收标准，和剪辑、文案专员按标准协同。一个月交付 240 条短视频、360 张主图及场景图，覆盖店铺与直播间素材。\n• 多模态大模型：实拍拍不出的动态镜头用即梦生成再与实拍混剪，按画面一致、无穿帮、不虚构功效筛掉不可用片段，单条制作时间缩短一半；用 PR 和剪映选素材、调色、卡点、字幕，按种草、测评、硬广、直播引流四种节奏分别剪辑，累计交付 800 条成片。\n• 把直播录屏剪成短视频，挑讲解、演示和成交片段加字幕和引导话术，单条播放量 2 万到 20 万。\n• 设计大模型出初稿 → 模型过违禁词 → 人工终审的人机分工流程，明确必须人工兜底的环节；沉淀成覆盖素材分析、脚本、配音字幕、批量出片的 SOP 并复用 20 次。"}, {"role": "增强电商有限公司", "org": "2024.01 – 2026.01", "desc": "• 主导店铺运营，做市场调研与竞品拆解，定选品、定价、商品结构、上新节奏与 SEO 标题，店铺销售额涨了 20%。\n• 数据分析、BI 看板、A/B 测试与归因：策划 618、双 11 大促，活动文案和阶梯促销玩法独立撰写；搭建流量—加购—成交漏斗看板，按环节定位流失并排优先级迭代，做 A/B 归因，转化率提了 15%。\n• 直播全程跟场，写脚本做场控、盯后台商品价格和库存，与主播几轮对齐并调整话术，平均观看人数涨 30%。品牌种草和产品展示视频从脚本、拍摄到剪辑独立负责，素材缺口用即梦 / Seedream 补位并做合规复核，线上曝光提升 40%。\n• 库存、采购、仓储、发货的对接流程重新理了一遍，和不同部门跨团队合作，物流成本降 8%；售后流程从零搭起，定了响应时效和问题闭环规矩，响应时间短 20%，差评率降 20%。"}],
   gallery: [
     { type: "video", src: "assets/video-01.mp4", cap: "活力28洗衣液 · 直播故事片" },
     { type: "video", src: "assets/video-02.mp4", cap: "蟹黄方便面 · 广告片" },
@@ -766,57 +754,48 @@ function copyText(text, okMsg, fallbackMsg){
 }
 function renderAll(){ renderProjects(); renderExperience(); renderArticles(); buildRing(); renderGalleryTools(); renderContact(); }
 
-/* ================= BOOK ================= */
-var bookPage = 0; /* 0 = cover closed; 1..n leaves flipped */
-function buildBook(){
-  var book = $("bookEl");
-  /* faces in reading order: cover, one face per photo, end page, back cover.
-     Consecutive face pairs are bound into leaves (front / back). */
-  var faces = [];
-  faces.push('<img src="assets/book-cover.jpg" alt="电商作品图册案例 · LOOKBOOK CASES" style="object-fit:cover">');
-  BOOK_PAGES.forEach(function(p){
-    faces.push('<img src="'+p.src+'" alt="'+esc(p.cap)+'"><div class="cap">'+esc(p.cap)+'</div>');
+/* book as scrolling ring cards (no cover) */
+var bookAngle=0, bookVel=0.18, bookDragging=false, bookLastX=0, bookMoved=0, bookHover=false;
+function buildBookRing(){
+  var ring=$("bookRingEl"); if(!ring) return; ring.innerHTML="";
+  var n=BOOK_PAGES.length;
+  var radius=window.innerWidth<560?320:560;
+  BOOK_PAGES.forEach(function(pg,i){
+    var item=document.createElement("div"); item.className="ring-item";
+    item.style.transform="rotateY("+(i*360/n)+"deg) translateZ("+radius+"px)";
+    item.innerHTML='<img src="'+pg.src+'" alt="'+esc(pg.cap)+'"><div class="cap">'+esc(pg.cap)+'</div>';
+    item.addEventListener("click",function(){ if(bookMoved>10) return; openImageLightbox(pg); });
+    ring.appendChild(item);
   });
-  faces.push('<div class="cover-face" style="background:linear-gradient(150deg,#ffd6e7,#ff8fb8)"><div class="big" style="color:#e8437f">未完待续</div><div class="small" style="color:#8a5a6e">新作品会继续装订进来 ♡</div></div>');
-  faces.push('<div class="cover-face"><div class="big">电商图册</div><div class="small">谢谢观看 ♡</div></div>');
-  if (faces.length % 2 === 1) faces.splice(faces.length - 1, 0, '<div class="cover-face" style="background:linear-gradient(150deg,#ffd6e7,#ff8fb8)"><div class="big" style="color:#e8437f">♡</div><div class="small" style="color:#8a5a6e">电商图册 · 谢谢翻阅</div></div>');
-  var leaves = [];
-  for (var i = 0; i + 1 < faces.length; i += 2) leaves.push({ front: faces[i], back: faces[i+1] });
-  leaves.forEach(function(d, idx){
-    var leaf = document.createElement("div");
-    leaf.className = "leaf"; leaf.style.zIndex = String(leaves.length - idx);
-    leaf.innerHTML = '<div class="face front">'+d.front+'</div><div class="face back">'+d.back+'</div>';
-    leaf.addEventListener("click", function(){
-      if (leaf.classList.contains("flipped")) { flipTo(idx); } else { flipTo(idx+1); }
-    });
-    book.appendChild(leaf);
-  });
-  book._leaves = book.querySelectorAll(".leaf");
-  updateBook();
 }
-function flipTo(n){
-  var book = $("bookEl"); if(!book._leaves) return;
-  bookPage = Math.max(0, Math.min(book._leaves.length, n));
-  book._leaves.forEach(function(leaf, i){ leaf.classList.toggle("flipped", i < bookPage); leaf.style.zIndex = i < bookPage ? String(i+1) : String(book._leaves.length - i); });
-  book.classList.toggle("open", bookPage > 0);
-  updateBook();
+function bookRingLoop(){
+  if(!bookDragging && !bookHover && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) bookAngle+=bookVel;
+  var el=$("bookRingEl"); if(el) el.style.transform="rotateY("+bookAngle+"deg)";
+  requestAnimationFrame(bookRingLoop);
 }
-function faceName(f){
-  if (f === 0) return "封面";
-  if (f === BOOK_PAGES.length + 3) return "封底";
-  if (f >= BOOK_PAGES.length + 1) return "尾页";
-  if (f === BOOK_PAGES.length + 2) return "封底";
-  return "第 " + f + " 页";
+function openImageLightbox(pg){
+  var lb=$("lightbox"); $("lightboxVideo").style.display="none"; $("lightboxVideo").pause();
+  var img=$("lightboxImg"); img.style.display="block"; img.src=pg.src; img.alt=pg.cap;
+  $("lightboxCap").textContent=pg.cap; lb.classList.add("show");
 }
-function updateBook(){
-  var total = $("bookEl")._leaves ? $("bookEl")._leaves.length : 0;
-  var label;
-  if (bookPage === 0) label = "封面";
-  else if (bookPage >= total) label = "封底";
-  else label = faceName(2 * bookPage - 1) + " · " + faceName(2 * bookPage);
-  $("bookInfo").textContent = label;
-  $("bookNext").textContent = bookPage === 0 ? "翻开看看 →" : (bookPage >= total ? "已到封底" : "下一页 →");
-}
+(function(){
+  var sc=null;
+  function bind(){
+    sc=$("bookRingScene"); if(!sc) return;
+    var downX=0,downY=0,downItem=null,captured=false;
+    sc.addEventListener("pointerdown",function(e){ bookDragging=true; captured=false; bookLastX=e.clientX; bookMoved=0; downX=e.clientX; downY=e.clientY; downItem=null;
+      var it=(e.target&&e.target.closest)?e.target.closest(".ring-item"):null;
+      if(it){ var idx=Array.prototype.indexOf.call(it.parentNode.children,it); if(BOOK_PAGES[idx]) downItem=BOOK_PAGES[idx]; }});
+    sc.addEventListener("pointermove",function(e){ if(!bookDragging) return; var dx=e.clientX-bookLastX; bookLastX=e.clientX; bookMoved+=Math.abs(dx); bookAngle+=dx*0.25;
+      if(!captured&&bookMoved>10){captured=true; try{sc.setPointerCapture(e.pointerId);}catch(err){}}});
+    function end(e){ var wasTap=bookDragging&&downItem&&bookMoved<=10&&typeof e.clientX==="number"&&Math.hypot(e.clientX-downX,e.clientY-downY)<=14; var it=downItem; bookDragging=false; downItem=null; if(wasTap) openImageLightbox(it); setTimeout(function(){bookMoved=0;},80); }
+    ["pointerup","pointercancel"].forEach(function(ev){sc.addEventListener(ev,end);});
+    sc.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse")bookHover=true;});
+    sc.addEventListener("pointerleave",function(){bookHover=false;});
+    window.addEventListener("resize",buildBookRing);
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",bind); else bind();
+})();
 
 /* ================= RING GALLERY ================= */
 var ringAngle = 0, ringVel = 0.25, dragging = false, lastX = 0, dragMoved = 0, ringHover = false, lastOpenAt = 0, lastOpenSrc = "", reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -958,8 +937,6 @@ $("importFile").addEventListener("change", function(){
   r.onload = function(){ try { var d = JSON.parse(r.result); if (d.projects && d.articles) { DATA = d; renderAll(); toast("导入成功，作品已恢复"); } else toast("这个文件格式不对哦"); } catch(err){ toast("导入失败：文件不是有效的 JSON"); } };
   r.readAsText(f); this.value = "";
 });
-$("bookNext").addEventListener("click", function(){ flipTo(bookPage + 1); });
-$("bookPrev").addEventListener("click", function(){ flipTo(bookPage - 1); });
 
 /* ring drag + tap-to-open.
    Root cause of "tapping a video does nothing": the old handler called
@@ -1249,7 +1226,7 @@ window.addEventListener("resize", buildRing);
 })();
 
 /* ================= INIT ================= */
-buildBook();
+buildBookRing(); bookRingLoop();
 renderAll();
 requestAnimationFrame(ringLoop);
 </script>
