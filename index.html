@@ -102,6 +102,7 @@ section{margin-top:64px;scroll-margin-top:90px}
 .core-item .core-name{font-weight:900;color:var(--pink-deep);font-size:.96rem}
 .core-item .core-desc{color:var(--ink-soft);font-size:.92rem}
 @media(max-width:640px){.core-item{grid-template-columns:1fr;gap:2px;padding:12px 0}}
+.proj-exp{margin-top:26px;text-align:left}.proj-item{padding:18px 0;border-top:1.5px solid var(--line)}.proj-item h3{font-size:1.05rem;margin:0 0 6px}.proj-item h3 a{color:var(--pink-deep);font-size:.85rem;text-decoration:none}.proj-stack{color:var(--ink-soft);font-size:.85rem;margin:0 0 10px}.proj-item ul{margin:0;padding-left:18px;line-height:1.75}.proj-item li{margin:6px 0}
 .resume-bar{margin-top:18px;display:flex;align-items:center;gap:16px;background:var(--pink-pale);border:1.5px solid var(--line);border-radius:18px;padding:18px 20px;flex-wrap:wrap}
 .resume-bar .ric{width:52px;height:52px;flex:0 0 auto;border-radius:14px;background:var(--pink-deep);color:#fff;display:flex;align-items:center;justify-content:center}
 .resume-bar .ric svg{width:27px;height:27px}
@@ -388,6 +389,29 @@ footer{text-align:center;color:var(--ink-soft);font-size:.85rem;margin-top:70px;
           <button class="btn" id="viewResumeBtn" type="button">查看简历</button>
           <a class="btn ghost" href="assets/resume.pdf" download="黄佳莹-简历.pdf">下载简历</a>
         </div>
+      </div>
+      <div class="proj-exp">
+        <div class="core-title">项目经历</div>
+        <article class="proj-item">
+          <h3>AI 带货口播生成工具 <a href="https://85huangjiaying.github.io/linjisheng-oh/" target="_blank" rel="noopener">在线体验 ↗</a></h3>
+          <p class="proj-stack">React · TypeScript · Vite · Node.js · Express · 千问视觉与文本模型 · 腾讯云 CloudBase · GitHub Actions</p>
+          <ul>
+            <li><b>业务痛点梳理、需求分析</b>：牙刷电商写口播有三个老问题：卖点整理费时、文案越写越像、产品信息容易写错。访谈文案专员与类目运营后，把需求拆成低价型与品质型两条打法，定下能核对、能直接拍的验收线，输出 PRD、功能结构图与需求说明。</li>
+            <li><b>多模态大模型</b>：上传产品正/侧/背面图，提取刷头、刷毛、手柄信息，区分外观与包装文字；图片无法确认或包装文字冲突的卖点一律排除，宁可少写也不进文案；包装图模糊或角度缺失时拒答并提示补拍。单次生成 8 条 30–35 秒口播，覆盖晨起、换新、社交准备、日常使用。</li>
+            <li><b>模型选型对比、测评体系</b>：对比千问与火山方舟在卖点提取上的生成质量与调用成本，综合选定千问；定下生成规则，拦截虚构体验、夸大功效、无依据参数、库存及促销话术。建 13 个测试文件、62 条自动化用例，按事实错误、夸大功效、格式不符、接口失败四类记录 Bad Case 并逐类回测，每次改规则先跑回归再上线。</li>
+            <li><b>A/B 测试、灰度与埋点</b>：API Key 存服务端；以 A/B 测试对比低价型与品质型打法的采纳率并做归因，配合埋点跟踪生成与回测链路，灰度测试后放量。上线后给公司节省 10% 成本，回访率提升 95%，给文案专员节省 80% 工作时间。</li>
+          </ul>
+        </article>
+        <article class="proj-item">
+          <h3>饮品营销物料生成工具 <a href="https://origin-drink-workshop-production.up.railway.app" target="_blank" rel="noopener">在线体验 ↗</a></h3>
+          <p class="proj-stack">Node.js · Pi Agent · 火山方舟 Agent Plan · Seedream 5.5 · Railway</p>
+          <ul>
+            <li><b>业务痛点梳理、需求分析</b>：水饮商家上新缺整套物料、外包成本高、周期长，通用大模型文案空洞且规格不可控。用规则约束 + 多步质检把单次交付压到约 40 秒，输出能直接上杯套的文案与海报样机，并自动匹配黄金风土产区。</li>
+            <li><b>测评体系设计</b>：Pi Agent 管流程与回炉、Seedream 出图，12 条铁律起稿、11 项脚本质检不过自动回炉，把能不能直接印上杯套变成 11 项可自动判定的硬指标；12 种海报风格，提示词先过 10 项质检再出图，海报中文零错字；主文案、金句、海报、杯套、纸袋、长文四件套打包下载。</li>
+            <li><b>A/B 测试、灰度测试</b>：验证后发现目标商家年纪偏大、反感暗调沉静风，推翻初版视觉方案改用明亮亲切风格，并用 A/B 测试确认改版效果；每人每天 20 次 + 浏览器隔离持久化控制调用成本与刷量，灰度测试后以质检一次通过率作为上线质量门禁。</li>
+            <li><b>飞书多维表格、Excel、知识库、BI 看板</b>：用飞书多维表格与 Excel 管理商家物料需求，沉淀风土产区与素材知识库，用 BI 看板做数据复盘跟踪回访与成本。上线后回访量 2000+，回访率提升 98%，帮商家物料成本降低 90%。</li>
+          </ul>
+        </article>
       </div>
     </div>
   </section>
